@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data: blob:; font-src 'self' file:">
+<title>Arcade Swipe</title>
+<link rel="stylesheet" href="design-system.css">
+<link rel="stylesheet" href="arcade.css">
+<link rel="stylesheet" href="progression.css">
+<script src="game-registry.js" defer></script>
+<script src="game-scores.js" defer></script>
+<script src="game-runs.js" defer></script>
+<script src="game-session.js" defer></script>
+<script src="game-effects.js" defer></script>
+<script src="game-art.js" defer></script>
+<script src="avatars.js" defer></script>
+<script src="progression.js" defer></script>
+<script src="stage-geometry.js" defer></script>
+<script src="arcade.js" defer></script>
+<link rel="stylesheet" href="browser-shell.css"><script src="browser-shell.js" defer></script></head>
+<body class="on-feed">
+<header class="app-bar">
+  <div class="brand"><i class="brand-mark" aria-hidden="true"></i><span>Arcade Swipe</span></div>
+  <div class="feed-controls" id="feed-controls">
+    <button type="button" id="previous" class="quiet-icon arrow-left" aria-label="Previous game" disabled></button>
+    <span id="position" aria-live="polite"></span>
+    <button type="button" id="next" class="quiet-icon arrow-right" aria-label="Next game" disabled></button>
+  </div>
+</header>
+<main id="feed-screen">
+  <div id="peek-card" class="game-card" aria-hidden="true" hidden>
+    <div class="game-stage">
+      <canvas id="peek-board" width="360" height="720" aria-hidden="true"></canvas>
+    </div>
+    <div class="game-footer">
+      <div class="game-caption">
+        <div class="caption-line">
+          <div class="caption-tags"><p class="eyebrow" id="peek-genre"></p><span class="daily-badge" id="peek-daily-badge" hidden>Daily challenge</span></div>
+          <span class="game-best" id="peek-best"></span>
+        </div>
+        <h2 id="peek-title"></h2>
+        <p class="game-hint" id="peek-hint"></p>
+      </div>
+      <div class="footer-actions">
+        <span class="button primary play-trigger">Play</span>
+        <span class="button secondary footer-daily" id="peek-start-daily" hidden>Daily</span>
+        <span class="button secondary footer-ghost" id="peek-start-ghost" hidden></span>
+      </div>
+    </div>
+  </div>
+  <article id="card" class="game-card" aria-labelledby="title" aria-busy="true">
+    <div class="game-stage">
+      <canvas id="board" width="360" height="720" aria-hidden="true"></canvas>
+      <div class="loading-placeholder ui-skeleton" id="loading-placeholder" aria-hidden="true"><i></i><i></i></div>
+      <div class="live-score" id="live-score" hidden>
+        <div class="live-hud-side live-hud-score">
+          <div class="ui-score-badge"><span class="ui-score-badge__label">Score</span><strong class="ui-counter" id="score">0</strong></div>
+          <div class="ghost-hud ui-toast" id="ghost-hud" hidden></div>
+          <div class="ui-toast" id="milestone-toast" data-tone="success" role="status" aria-live="polite" hidden>New best</div>
+        </div>
+        <div class="live-hud-side">
+          <div class="ui-progress-ring" id="round-clock" role="progressbar" aria-label="Time remaining" aria-valuemin="0">
+            <svg viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke-width="3">
+              <circle class="ui-progress-ring__track" cx="26" cy="26" r="23"/>
+              <circle class="ui-progress-ring__fill" cx="26" cy="26" r="23" pathLength="100" transform="rotate(-90 26 26)"/>
+            </svg>
+            <div aria-hidden="true"><strong id="timer">20</strong><span class="ui-progress-ring__label">SEC</span></div>
+          </div>
+          <div class="ui-combo" id="combo-hud" hidden><span>Combo</span><strong class="ui-combo__value" id="combo-value">×2</strong><progress id="combo-meter" aria-label="Combo meter" max="1" value="1"></progress></div>
+        </div>
+      </div>
+      <button type="button" class="button secondary" id="exit" hidden>End round</button>
+      <div class="result-panel" id="result-panel" hidden>
+        <div class="result-content ui-game-over">
+          <p class="eyebrow ui-game-over__label" id="result" aria-live="polite"></p>
+          <strong class="ui-counter" id="result-score"></strong>
+          <p id="result-meta"></p>
+          <div class="target" id="target" hidden>
+            <div id="target-top"><span id="target-label"></span><b id="target-points"></b></div>
+            <progress id="target-bar" aria-label="Progress toward target score"></progress>
+          </div>
+          <button type="button" class="button primary" id="play">Play again</button>
+          <p class="result-retry-hint" id="result-retry-hint">Tap anywhere to retry</p>
+          <button type="button" class="button link" id="result-ranks">See local ranks</button>
+          <button type="button" class="button secondary" id="continue-feed" hidden>Next game</button>
+        </div>
+      </div>
+    </div>
+    <div class="game-footer">
+      <div class="game-caption">
+        <div class="caption-line">
+          <div class="caption-tags"><p class="eyebrow" id="feed-title"></p><span class="daily-badge" id="daily-badge" hidden>Daily challenge</span></div>
+          <span class="game-best" id="game-best"></span>
+        </div>
+        <h1 id="title">Opening the arcade</h1>
+        <p class="game-hint" id="instructions"></p>
+      </div>
+      <div class="footer-actions">
+        <button type="button" class="button primary play-trigger" id="start-round" disabled>Play</button>
+        <button type="button" class="button secondary footer-daily" id="start-daily" aria-label="Play today’s daily challenge" hidden>Daily</button>
+        <button type="button" class="button secondary footer-ghost" id="start-ghost" hidden></button>
+      </div>
+    </div>
+  </article>
+</main>
+<main id="hub" hidden>
+  <header class="hub-header"><h2 id="hub-title"></h2><p id="hub-kicker"></p></header>
+  <div id="hub-content"></div>
+</main>
+<nav class="tabs" aria-label="Arcade">
+  <button id="feed" type="button" class="selected" aria-current="page" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7z"/></svg>Feed</button>
+  <button id="browse" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>Discover</button>
+  <button id="ghosts" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v7a5 5 0 0 1-10 0zm0 2H3v2a4 4 0 0 0 4 4m10-6h4v2a4 4 0 0 1-4 4m-5 4v4m-4 0h8"/></svg>Rivals</button>
+  <button id="daily" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 4v4m8-4v4M4 11h16m-10 4h4"/></svg>Daily</button>
+  <button id="profile" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 20v-1a7 7 0 0 1 14 0v1"/></svg>Me</button>
+</nav>
+</body>
+</html>

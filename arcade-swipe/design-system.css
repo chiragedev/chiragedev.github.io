@@ -1,0 +1,251 @@
+@font-face {
+  font-family: "Arcade Counter";
+  src: url("fonts/arcade-counter.ttf") format("truetype");
+  font-display: swap;
+  unicode-range: U+0030-0039;
+}
+
+:root {
+  color-scheme: dark;
+  --ui-font: system-ui, sans-serif;
+  --ui-counter: "Arcade Counter", system-ui, sans-serif;
+  --ui-base: #0d1020;
+  --ui-surface: #171b31;
+  --ui-raised: #222842;
+  --ui-ink: #f3f5ff;
+  --ui-muted: #b4bed9;
+  --ui-edge: #41496b;
+  --ui-primary: #dfff74;
+  --ui-on-primary: #141923;
+  --ui-success: #9bf3c6;
+  --ui-fail: #ffa6bd;
+  --ui-scrim: #080b1abf;
+  --ui-focus: #dfff74;
+  --ui-space-1: 4px;
+  --ui-space-2: 8px;
+  --ui-space-3: 12px;
+  --ui-space-4: 16px;
+  --ui-space-5: 24px;
+  --ui-radius-sm: 8px;
+  --ui-radius-md: 14px;
+  --ui-radius-lg: 19px;
+  --ui-radius-xl: 24px;
+  --ui-touch: 48px;
+  --native-bottom: 0px;
+  --safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--native-bottom));
+  --feed-header: 57px;
+  --feed-tabs: 66px;
+  --ui-shadow-button: 0 3px 12px #080f2140, inset 0 1px #ffffff44;
+  --ui-shadow-panel: 0 16px 37px #07091690, inset 0 1px #ffffff14;
+  --ui-ui-small: .75rem;
+  --ui-ui-standard: .875rem;
+  --ui-score-live: clamp(1.55rem, 6.8vw, 2.4rem);
+  --ui-score-result: clamp(4.3rem, 21vw, 7rem);
+  --ui-tap-duration: 110ms;
+  --ui-enter-duration: 205ms;
+  --ui-meter-duration: 155ms;
+  --ui-ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ui-ease-press: cubic-bezier(.2, .75, .4, 1);
+
+  --arcade-accent: var(--profile-accent, var(--ui-primary));
+  background: var(--ui-base);
+  color: var(--ui-ink);
+  font-family: var(--ui-font);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ui-base: #f3f5ff;
+  --ui-surface: #e8edfc;
+  --ui-raised: #dce4f7;
+  --ui-ink: #161d35;
+  --ui-muted: #46516e;
+  --ui-edge: #7784a1;
+  --ui-primary: #3e5b14;
+  --ui-on-primary: #fbfdf2;
+  --ui-success: #186445;
+  --ui-fail: #983152;
+  --ui-scrim: #222a5480;
+  --ui-focus: #43651c;
+  --ui-shadow-button: 0 3px 12px #14193d1f, inset 0 1px #ffffff51;
+  --ui-shadow-panel: 0 16px 37px #151d451d, inset 0 1px #ffffff60;
+  --arcade-accent: color-mix(in srgb, var(--profile-accent, #dfff74) 32%, #11182e);
+}
+
+.button, .ui-button, .quiet-icon {
+  min-height: var(--ui-touch);
+  border-radius: var(--ui-radius-md);
+  font-weight: 760;
+  transition: transform var(--ui-tap-duration) var(--ui-ease-press),
+    box-shadow var(--ui-tap-duration) var(--ui-ease-press);
+}
+.button, .ui-button { padding-inline: var(--ui-space-4); }
+.primary, .ui-button--primary {
+  color: var(--ui-on-primary);
+  background: var(--arcade-accent, var(--ui-primary));
+  box-shadow: var(--ui-shadow-button);
+}
+.link, .ui-button--link { background: transparent; color: inherit; box-shadow: none; }
+.button:active:not(:disabled), .ui-button:active:not(:disabled), .quiet-icon:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: inset 0 1px #0003;
+}
+.quiet-icon {
+  min-width: var(--ui-touch);
+  display: grid;
+  place-items: center;
+  padding-inline: var(--ui-space-2);
+  line-height: 1;
+  font-size: 17px;
+  color: #fff;
+  background: #11121d55;
+  border: 1px solid #ffffff48;
+}
+:where(button, input, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--ui-focus);
+  outline-offset: 3px;
+}
+
+.ui-score-badge {
+  display: grid;
+  gap: var(--ui-space-1);
+  width: fit-content;
+  min-width: 79px;
+  color: var(--ui-component-ink, var(--ui-ink));
+  background: var(--ui-component-surface, var(--ui-surface));
+  border: 1px solid var(--ui-component-edge, var(--ui-edge));
+  border-radius: var(--ui-radius-md);
+  padding: var(--ui-space-2) var(--ui-space-3);
+}
+.ui-score-badge__label, .ui-progress-ring__label {
+  font-size: var(--ui-ui-small);
+  letter-spacing: .065em;
+  font-weight: 760;
+  line-height: 1.15;
+}
+.ui-counter {
+  font-family: var(--ui-counter);
+  font-synthesis: none;
+  font-variant-numeric: tabular-nums;
+  font-weight: 640;
+  line-height: .86;
+}
+.ui-score-badge .ui-counter { font-size: var(--ui-score-live); }
+
+.ui-progress-ring {
+  --ui-progress: 100;
+  --ui-ring-size: 52px;
+  display: grid;
+  flex: none;
+  place-items: center;
+  align-self: start;
+  isolation: isolate;
+  width: var(--ui-ring-size);
+  height: var(--ui-ring-size);
+  border-radius: 50%;
+  position: relative;
+  text-align: center;
+}
+.ui-progress-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.ui-progress-ring__track { stroke: currentColor; opacity: .22; }
+.ui-progress-ring__fill {
+  stroke: var(--ui-ring-ink, currentColor);
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--ui-progress));
+  transition: stroke-dashoffset var(--ui-meter-duration) var(--ui-ease-out);
+}
+.ui-progress-ring strong { display: block; font-size: 19px; line-height: 1.05; }
+.ui-progress-ring__label { display: block; font-size: .625rem; }
+
+.ui-combo {
+  display: grid;
+  gap: var(--ui-space-2);
+  padding: var(--ui-space-2) var(--ui-space-3);
+  color: var(--ui-ink);
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-edge);
+  border-radius: var(--ui-radius-sm);
+  font-size: var(--ui-ui-small);
+  font-weight: 770;
+}
+.ui-combo progress { width: 100%; height: 5px; accent-color: var(--ui-success); }
+.ui-combo .ui-combo__value { font-family: var(--ui-counter); font-size: 1rem; }
+.ui-toast {
+  color: var(--ui-toast-ink, var(--ui-ink));
+  background: var(--ui-base);
+  border: 1px solid var(--ui-toast-ink, var(--ui-edge));
+  box-shadow: var(--ui-shadow-panel);
+  border-radius: var(--ui-radius-md);
+  padding: var(--ui-space-2) var(--ui-space-3);
+  font-size: var(--ui-ui-standard);
+  font-weight: 740;
+  width: fit-content;
+}
+.ui-toast[data-tone="success"] { --ui-toast-ink: var(--ui-success); }
+.ui-toast[data-tone="fail"] { --ui-toast-ink: var(--ui-fail); }
+
+.ui-modal {
+  color: var(--ui-ink);
+  background: var(--ui-base);
+  border: 1px solid var(--ui-edge);
+  border-radius: var(--ui-radius-xl);
+  box-shadow: var(--ui-shadow-panel);
+}
+.ui-modal::backdrop { background: var(--ui-scrim); }
+
+.ui-game-over {
+  --ui-result-highlight: var(--ui-primary);
+  color: var(--ui-ink);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  justify-items: stretch;
+  gap: var(--ui-space-2);
+  text-align: center;
+}
+.ui-game-over[data-tone="success"] { --ui-result-highlight: var(--ui-success); }
+.ui-game-over__label { color: var(--ui-result-highlight); }
+.ui-game-over .ui-counter { font-size: var(--ui-score-result); overflow-wrap: anywhere; max-width: 100%; }
+.ui-game-over .link { font-size: var(--ui-ui-standard); }
+
+.ui-skeleton {
+  color: var(--ui-ink);
+  width: min(62vw, 248px);
+  aspect-ratio: 1.7;
+  display: grid;
+  align-content: end;
+  gap: var(--ui-space-2);
+  border-radius: var(--ui-radius-xl);
+  padding: var(--ui-space-4);
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-edge);
+  box-shadow: var(--ui-shadow-panel);
+}
+.ui-skeleton i { height: 7px; width: 39%; background: var(--ui-raised); border-radius: var(--ui-radius-sm); }
+.ui-skeleton i + i { width: 67%; }
+
+@keyframes ui-appear {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes ui-skeleton-breathe {
+  0%, 100% { opacity: .68; }
+  50% { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ui-modal[open], .ui-combo, .ui-toast, .ui-score-badge, .ui-game-over {
+    animation: ui-appear var(--ui-enter-duration) var(--ui-ease-out) both;
+  }
+  .ui-combo progress::-webkit-progress-value { transition: width var(--ui-meter-duration) var(--ui-ease-out); }
+  .ui-skeleton:not([hidden]) i { animation: ui-skeleton-breathe 1.45s ease-in-out 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button, .ui-button, .quiet-icon, .ui-progress-ring__fill { transition: none; }
+  .button:active:not(:disabled), .ui-button:active:not(:disabled), .quiet-icon:active:not(:disabled) { transform: none; }
+}
+:root.reduce-motion *, :root.reduce-motion *::before, :root.reduce-motion *::after {
+  animation-duration: .01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: .01ms !important;
+}
