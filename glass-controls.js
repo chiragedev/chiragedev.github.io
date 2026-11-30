@@ -1,7 +1,7 @@
 (() => {
   if (!matchMedia('(hover:hover) and (pointer:fine)').matches || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   // Update only the control beneath the pointer; no global animation loop.
-  const selector='.pill,.nav-contact,.arcade-button,.sound-toggle,.dialog-close,.game-choice';
+  const selector='.pill,.nav-contact,.arcade-button,.sound-toggle,.dialog-close,.game-choice,.nav';
   document.addEventListener('pointermove', event => {
     const control=event.target.closest(selector);
     if(!control) return;
