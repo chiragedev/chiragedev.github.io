@@ -20,14 +20,27 @@ const heroMiddle = document.querySelector('.hero-line:nth-child(2)');
 const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 const smooth = value => value * value * (3 - 2 * value);
 const progress = document.querySelector('.scroll-progress');
+const visibleArt = new Set(projectArts);
+let portraitVisible = true;
+if ('IntersectionObserver' in window) {
+  visibleArt.clear();
+  const artObserver = new IntersectionObserver(entries => entries.forEach(({target,isIntersecting}) => { if(isIntersecting) visibleArt.add(target); else visibleArt.delete(target); }), {rootMargin:'120px'});
+  projectArts.forEach(art => artObserver.observe(art));
+  new IntersectionObserver(entries => {portraitVisible=entries[0].isIntersecting;}, {rootMargin:'120px'}).observe(portrait);
+}
 let scheduled = false;
 function updateScroll() {
   const max = document.documentElement.scrollHeight - innerHeight;
+  // Gather geometry before any style writes to avoid forced reflow.
+  const stageBounds = !reducedMotion.matches ? stage.getBoundingClientRect() : null;
+  const stageHeight = stage.offsetHeight;
+  const artBounds = [...visibleArt].map(art => [art,art.getBoundingClientRect()]);
+  const portraitBounds = portraitVisible ? portrait.getBoundingClientRect() : null;
   progress.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
   if (!reducedMotion.matches) {
-    const rect = stage.getBoundingClientRect();
+    const rect = stageBounds;
     if (rect.bottom > 0 && rect.top < innerHeight) {
-      const position = clamp(-rect.top / (stage.offsetHeight - innerHeight));
+      const position = clamp(-rect.top / (stageHeight - innerHeight));
       const zoom = smooth(clamp(position / .58));
       const peel = smooth(clamp((position - .58) / .42));
       const mobile = innerWidth <= 700;
@@ -42,16 +55,14 @@ function updateScroll() {
       sceneTrack.style.transform = `scaleX(${position})`;
       sceneChapter.textContent = position < .58 ? 'THE FIRST IMPRESSION' : 'THE ENGINEERING UNDERNEATH';
     }
-    projectArts.forEach(art => {
-      const bounds = art.getBoundingClientRect();
+    artBounds.forEach(([art,bounds]) => {
       if (bounds.bottom > 0 && bounds.top < innerHeight) {
         const position = clamp((innerHeight - bounds.top) / (innerHeight + bounds.height));
         art.style.setProperty('--art-scale', String(.88 + Math.sin(position * Math.PI) * .15));
         art.style.setProperty('--art-y', `${(position - .5) * -55}px`);
       }
     });
-    const portraitBounds = portrait.getBoundingClientRect();
-    if (portraitBounds.bottom > 0 && portraitBounds.top < innerHeight) {
+    if (portraitBounds && portraitBounds.bottom > 0 && portraitBounds.top < innerHeight) {
       const position = clamp((innerHeight - portraitBounds.top) / (innerHeight + portraitBounds.height));
       portrait.style.setProperty('--portrait-scale', String(1.2 - position * .18));
     }
