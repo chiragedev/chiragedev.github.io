@@ -1,19 +1,16 @@
 # Abderrahman Chirage — Portfolio
 
-A static portfolio with a lightweight interactive night map, project showcases, and three playable browser games. Tech Heaven is a sample storefront with a local cart and no real checkout.
+Static GitHub Pages portfolio with an interactive night map, floating glass navigation, four interactive project editions and three lazy-loaded arcade games.
 
-## GitHub Pages
+## Interactive editions
 
-Publish the main branch from / (root) under Settings → Pages. All site paths are relative, so the site works at a repository URL. No build command, server, database, API keys or paid services are required.
+- Tech Heaven: nine products with local photographs, galleries, categories, search, sorting, saved items, bag, discounts, sample checkout and simulated order tracking across eight store pages.
+- Orbit: multiple projects, task creation/editing, status boards, checklists, comments, activity, filters and export.
+- Forma CMS: media uploads resized locally, image covers, article authoring, simulated review roles, publication, reader view, revision restoration and trash recovery.
+- Geopark Buddy: independent illustrative museum map with zoom, saved stops, route presets, visit planning, notes, completion passport and quiz.
 
-## Working prototypes
+All prototype data stays in the visitor’s browser. There are no shared accounts, real payments or fulfillment integrations. Geopark source developed for the government museum remains inaccessible; this demo is independent and illustrative.
 
-- `prototypes/orbit.html`: task CRUD, status board, filters, local persistence and export.
-- `prototypes/cms.html`: article editing, simulated review roles, publishing, version restore and trash recovery.
-- `prototypes/geopark.html`: illustrative interactive museum map, saved stops, visit planning, notes and a discovery quiz.
+## Hosting and performance
 
-These independent browser demos store data on the visitor’s device. They do not expose institutional source code or provide shared accounts.
-
-## Performance
-
-The night map is an optimized JPEG rendered in cached layers. Interactive games load near the arcade section. Frostline pauses offscreen. Motion respects visitor preferences.
+Publish main from the repository root using GitHub Pages. No build server or API keys required. Fonts and images are local. Product photos use the original project and DummyJSON sample catalog; illustrative landscapes are from Unsplash. Motion respects reduced-motion preferences. Games load near the arcade and pause offscreen.
