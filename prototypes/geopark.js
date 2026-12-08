@@ -7,7 +7,7 @@
  const ids=new Set(stops.map(s=>s.id));
  const seed=()=>({version:1,bookmarks:[],plan:[],visited:[],note:'',answers:[]});
  const validIds=x=>Array.isArray(x)&&x.length<=stops.length&&new Set(x).size===x.length&&x.every(v=>ids.has(v));
- const store=storage('chirage-geopark-v1',seed,s=>s?.version===1&&validIds(s.bookmarks)&&validIds(s.plan)&&validIds(s.visited)&&typeof s.note==='string'&&s.note.length<=3000&&Array.isArray(s.answers)&&s.answers.length<=3&&s.answers.every(a=>Number.isInteger(a)&&a>=0&&a<=2));
+ const store=storage('archive-geopark-v1',seed,s=>s?.version===1&&validIds(s.bookmarks)&&validIds(s.plan)&&validIds(s.visited)&&typeof s.note==='string'&&s.note.length<=3000&&Array.isArray(s.answers)&&s.answers.length<=3&&s.answers.every(a=>Number.isInteger(a)&&a>=0&&a<=2));
  const photo=s=>`../assets/geopark/${['earth','landscape'].includes(s.id)?'mountains':'forest'}.jpg`;let zoom=1;
  let view='explore',selected='earth',search='',category='All';const main=document.querySelector('#main');
  function save(message){store.save();render();if(message)toast(message);}

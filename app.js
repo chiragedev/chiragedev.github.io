@@ -15,18 +15,18 @@ const layerPanel = document.querySelector('.layer-panel');
 const sceneTrack = document.querySelector('.scene-track i');
 const sceneChapter = document.querySelector('.scene-chapter');
 const projectArts = [...document.querySelectorAll('.project-art')];
-const portrait = document.querySelector('.portrait');
+
 const heroMiddle = document.querySelector('.hero-line:nth-child(2)');
 const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 const smooth = value => value * value * (3 - 2 * value);
 const progress = document.querySelector('.scroll-progress');
 const visibleArt = new Set(projectArts);
-let portraitVisible = true;
+
 if ('IntersectionObserver' in window) {
   visibleArt.clear();
   const artObserver = new IntersectionObserver(entries => entries.forEach(({target,isIntersecting}) => { if(isIntersecting) visibleArt.add(target); else visibleArt.delete(target); }), {rootMargin:'120px'});
   projectArts.forEach(art => artObserver.observe(art));
-  new IntersectionObserver(entries => {portraitVisible=entries[0].isIntersecting;}, {rootMargin:'120px'}).observe(portrait);
+
 }
 let scheduled = false;
 function updateScroll() {
@@ -35,7 +35,7 @@ function updateScroll() {
   const stageBounds = !reducedMotion.matches ? stage.getBoundingClientRect() : null;
   const stageHeight = stage.offsetHeight;
   const artBounds = [...visibleArt].map(art => [art,art.getBoundingClientRect()]);
-  const portraitBounds = portraitVisible ? portrait.getBoundingClientRect() : null;
+
   progress.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
   if (!reducedMotion.matches) {
     const rect = stageBounds;
@@ -62,15 +62,12 @@ function updateScroll() {
         art.style.setProperty('--art-y', `${(position - .5) * -55}px`);
       }
     });
-    if (portraitBounds && portraitBounds.bottom > 0 && portraitBounds.top < innerHeight) {
-      const position = clamp((innerHeight - portraitBounds.top) / (innerHeight + portraitBounds.height));
-      portrait.style.setProperty('--portrait-scale', String(1.2 - position * .18));
-    }
+
     if (scrollY < innerHeight * 1.5) heroMiddle.style.translate = `${Math.min(scrollY * .055, 60)}px 0`;
   } else {
     zoomScene.style.transform = ''; layerPanel.style.transform = ''; layerPanel.style.opacity = '';
     projectArts.forEach(art => { art.style.removeProperty('--art-scale'); art.style.removeProperty('--art-y'); });
-    portrait.style.removeProperty('--portrait-scale'); heroMiddle.style.translate = '';
+    heroMiddle.style.translate = '';
   }
   scheduled = false;
 }
@@ -82,17 +79,18 @@ const mobileNav = document.querySelector('#mobile-nav');
 menu.addEventListener('click', () => { const expanded = menu.getAttribute('aria-expanded') === 'true'; menu.setAttribute('aria-expanded', String(!expanded)); mobileNav.hidden = expanded; menu.textContent = expanded ? 'Menu' : 'Close'; });
 mobileNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { mobileNav.hidden = true; menu.setAttribute('aria-expanded', 'false'); menu.textContent = 'Menu'; }));
 const projects = {
-  rise: { category: 'FULL-STACK PROJECT · DIGITAL COMMERCE', title: 'Risehub', intro: 'A digital-product storefront that connects a React interface with a self-hosted PocketBase backend. Built to serve shoppers in English, French and Arabic, with a dedicated admin experience behind the scenes.', scope: ['Product discovery, category filtering and search', 'Multilingual content with Arabic right-to-left support', 'Admin tools for products, messages and newsletter subscribers', 'Backend collection access rules and rate-limit configuration'], stack: 'React · Vite · Tailwind CSS · PocketBase · Framer Motion · react-i18next', note: 'The preview is an actual screenshot of the Risehub homepage, captured from risehubhq.store. The repository documents the implemented platform. Open the website to explore the original project.', url: 'https://github.com/chiragedev/risehubHQ.store', live: 'https://risehubhq.store' },
-  tech: { category: 'DEVELOPMENT PROJECT · E-COMMERCE', title: 'Tech Heaven', intro: 'A full-stack e-commerce project combining a storefront, Stripe payment integration and a content management system.', scope: ['Storefront and product browsing', 'Payment integration with Stripe', 'Content management and database-driven application structure'], stack: 'Laravel · PHP · MySQL · Blade · Stripe', note: 'The portfolio artwork is an interface study. Visit website opens a lightweight storefront demonstration with nine products, image galleries, search, saved items, discounts, checkout and a local sample-order timeline. It does not run the Laravel backend or process real payments. The original full-stack source is available on GitHub.', url: 'https://github.com/chiragedev/ecom', live: 'tech-heaven.html' },
+  dari: {category:'COLLABORATIVE PROJECT · HEDERA TESTNET',title:'DariFi',intro:'A testnet platform exploring real-estate tokenization.',scope:['Contract architecture','Access control','Hedera Token Service integration'],stack:'Solidity · Hedera · Next.js',note:'Architecture illustration, not a production financial service.'},
+  rise: { category: 'FULL-STACK PROJECT · DIGITAL COMMERCE', title: 'RiseHub HQ', intro: 'A digital-product storefront that connects a React interface with a self-hosted PocketBase backend. Built to serve shoppers in English, French and Arabic, with a dedicated admin experience behind the scenes.', scope: ['Product discovery, category filtering and search', 'Multilingual content with Arabic right-to-left support', 'Admin tools for products, messages and newsletter subscribers', 'Backend collection access rules and rate-limit configuration'], stack: 'React · Vite · Tailwind CSS · PocketBase · Framer Motion · react-i18next', note: 'The preview reconstructs the current editorial storefront using verified homepage text and design tokens. Planner artwork is illustrative, not a screenshot. Open the website to explore the original project.', live: 'https://risehubhq.store' },
+  tech: { category: 'DEVELOPMENT PROJECT · E-COMMERCE', title: 'Tech Heaven', intro: 'A full-stack e-commerce project combining a storefront, Stripe payment integration and a content management system.', scope: ['Storefront and product browsing', 'Payment integration with Stripe', 'Content management and database-driven application structure'], stack: 'Laravel · PHP · MySQL · Blade · Stripe', note: 'The portfolio artwork is an interface study. Visit website opens a lightweight storefront demonstration with nine products, image galleries, search, saved items, discounts, checkout and a local sample-order timeline. It does not run the Laravel backend or process real payments. The original project uses a full-stack backend.', live: 'tech-heaven.html' },
   geo: { live: 'prototypes/geopark.html', prototype: true, category: 'DEVELOPMENT PROJECT · MOBILE', title: 'Geopark Buddy', intro: 'A cross-platform mobile application developed for the M’Goun Geopark Museum, a government establishment, to help visitors explore through interactive maps and guided content.', scope: ['Cross-platform mobile interface', 'Interactive cartography and place discovery', 'Visitor information and guided exploration'], stack: 'Flutter · Dart · Android Studio', note: 'Developed for the M’Goun Geopark Museum, a government establishment. The source code is not publicly accessible because it was developed for the institution. This portfolio image is an interface study, not a production screenshot. Open the independent browser prototype to explore a schematic museum map, saved stops, a visit planner and a discovery challenge. Its exhibit names and timings are illustrative; it is not the museum’s official application.' },
   cms: { live: 'prototypes/cms.html', prototype: true, category: 'DEVELOPMENT PROJECT · CONTENT PLATFORM', title: 'Custom CMS', intro: 'A custom content management project built around role-based access, granular permissions and publishing workflows.', scope: ['Role and permission management', 'Content administration', 'Workflow-oriented application structure'], stack: 'PHP · Laravel · MySQL', note: 'The Forma dashboard is an illustrative interface study, with example data. It represents the kind of experience the CMS can support, rather than a verified production screenshot. Open the working Forma prototype to create articles, submit reviews, upload cover images, publish, restore versions and browse the reader view. Roles are simulated and data stays in this browser.' },
-  orbit: { live: 'prototypes/orbit.html', prototype: true, category: 'SELF-INITIATED PROJECT · INTERACTIVE INTERFACE', title: 'Orbit', intro: 'I designed and built Orbit as a self-initiated team workspace interface: a calmer way to see priorities, follow progress and keep a project moving.', scope: ['Original visual direction and responsive interface', 'Task-board composition and information hierarchy', 'Interactive task-status prototype'], stack: 'HTML · CSS · JavaScript · Interface design', note: 'A self-initiated interface project with an interactive prototype. The workspace and tasks are sample content. The working browser prototype includes multiple projects, task editing, checklists, comments, activity, a movable board, filters and local persistence. Collaborators are sample names; there are no shared accounts or production backend.' }
+  orbit: { live: 'prototypes/orbit.html', prototype: true, category: 'SELF-INITIATED PROJECT · INTERACTIVE INTERFACE', title: 'Orbit', intro: 'Orbit is a self-initiated team workspace interface: a calmer way to see priorities, follow progress and keep a project moving.', scope: ['Original visual direction and responsive interface', 'Task-board composition and information hierarchy', 'Interactive task-status prototype'], stack: 'HTML · CSS · JavaScript · Interface design', note: 'A self-initiated interface project with an interactive prototype. The workspace and tasks are sample content. The working browser prototype includes multiple projects, task editing, checklists, comments, activity, a movable board, filters and local persistence. Collaborators are sample names; there are no shared accounts or production backend.' }
 };
 const dialog = document.querySelector('#project-dialog');
 let lastProjectButton;
 document.querySelectorAll('[data-project]').forEach(button => button.addEventListener('click', () => {
   const project = projects[button.dataset.project]; lastProjectButton = button;
-  document.querySelector('.dialog-content').innerHTML = `<p class="eyebrow">${project.category}</p><h2 id="dialog-title">${project.title}</h2><p>${project.intro}</p><h3>Project scope</h3><ul>${project.scope.map(item => `<li>${item}</li>`).join('')}</ul><h3>Tools & technologies</h3><p>${project.stack}</p><h3>About this preview</h3><p>${project.note}</p><div class="dialog-actions">${project.live ? `<a class="pill light" href="${project.live}" target="_blank" rel="noopener noreferrer">${project.prototype ? 'Open working prototype' : 'Visit website'} <span aria-hidden="true">+</span></a>` : ''}${project.url ? `<a class="${project.live ? 'dialog-secondary' : 'pill light'}" href="${project.url}" target="_blank" rel="noopener noreferrer">View source on GitHub <span aria-hidden="true">+</span></a>` : '<a class="pill light" href="mailto:Abderrahmanchirag@gmail.com?subject=Project%20discussion">Discuss a similar project <span aria-hidden="true">+</span></a>'}</div>`;
+  document.querySelector('.dialog-content').innerHTML = `<p class="eyebrow">${project.category}</p><h2 id="dialog-title">${project.title}</h2><p>${project.intro}</p><h3>Project scope</h3><ul>${project.scope.map(item => `<li>${item}</li>`).join('')}</ul><h3>Tools & technologies</h3><p>${project.stack}</p><h3>About this preview</h3><p>${project.note}</p><div class="dialog-actions">${project.live ? `<a class="pill light" href="${project.live}" target="_blank" rel="noopener noreferrer">${project.prototype ? 'Open working prototype' : 'Visit website'} <span aria-hidden="true">+</span></a>` : ''}</div>`;
   dialog.setAttribute('aria-labelledby', 'dialog-title'); dialog.showModal(); document.body.style.overflow = 'hidden';
 }));
 function closeDialog() { dialog.close(); }
