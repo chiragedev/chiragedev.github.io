@@ -108,26 +108,78 @@ body>.nav:hover,body>.nav:focus-within{animation-play-state:paused}
 /* Project archive refinement — original interaction system retained. */
 .rh-preview{container-type:inline-size;display:block;background:#15201c;color:#f5f0e6;text-align:left;font-family:var(--font);overflow:hidden;aspect-ratio:1270/714;line-height:1.3;pointer-events:none}.rh-preview *{box-sizing:border-box}.rh-pnav{display:flex;align-items:center;justify-content:space-between;margin:2% 4.5% 0;padding:2% 2.5%;border:1px solid #ffffff24;border-radius:2cqw;background:#ffffff08;font-size:1.1cqw;color:#c6cec2;gap:1cqw;white-space:nowrap}.rh-pnav b{font-size:1.8cqw;color:#f5f0e6}.rh-pnav small{font-size:1cqw}.rh-phero{display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:center;padding:4% 4.5%}.rh-pcopy>small,.rh-pvisual>small,.rh-pcollection>small{font-size:1.05cqw;font-weight:700;letter-spacing:.1em;color:#b7c9ab}.rh-pcopy>strong{display:block;font:400 5.1cqw/1.04 Georgia,serif;letter-spacing:-.04em;margin:3% 0}.rh-pcopy em{color:#b7c9ab;font-weight:400}.rh-pcopy p{font:400 1.42cqw/1.55 var(--font);color:#c6cec2;margin:4% 0}.rh-pactions{display:flex;gap:1cqw;margin:4% 0}.rh-pactions span{font-size:1.2cqw;padding:1.1cqw 1.5cqw;background:#b7c9ab;color:#17251d;border-radius:.4cqw;font-weight:700}.rh-pactions span+span{background:#ffffff0c;color:#f5f0e6;border:1px solid #425047;border-radius:8cqw}.rh-pcopy .rh-pnote{letter-spacing:0;font-weight:400;color:#c6cec2}.rh-pvisual{aspect-ratio:1.24;position:relative;isolation:isolate;background:linear-gradient(120deg,#d2c1a8,#e8decc 75%);border-radius:.4cqw;display:grid;place-items:center}.rh-pvisual>small{position:absolute;top:6%;left:7%;color:#183d35}.rh-pvisual>.rh-pindex{top:auto;left:auto;bottom:6%;right:7%}.rh-ppaper{position:absolute;inset:12% 20%;background:#faf5e9;transform:rotate(8deg);box-shadow:0 1.8cqw 3cqw #4e392733}.rh-pbook{position:relative;background:#e6e1cc;color:#183d35;transform:rotate(-4deg);width:55%;aspect-ratio:3/4;padding:10%;box-shadow:0 1.6cqw 2.8cqw #392b2455;display:flex;flex-direction:column;justify-content:center;gap:1cqw;border-left:.5cqw solid #a9af94}.rh-pbook strong{font:400 3.8cqw/.95 Georgia,serif}.rh-pbook small,.rh-pbook span{font-size:.7cqw;letter-spacing:.08em}.rh-pbook i{height:1px;background:#183d35}.rh-pstrip{display:flex;justify-content:space-around;background:#293b31;border-block:1px solid #425047;padding:1.5%;font-size:1.15cqw;color:#f5f0e6}.rh-pcollection{padding:2% 4.5%;display:grid;gap:.4cqw}.rh-pcollection>strong{font:400 3cqw Georgia,serif}.rh-pcollection>div{display:flex;gap:2%;font-size:1.1cqw;color:#c6cec2}.rise-browser .rh-preview{width:100%}.rise-art .rh-preview{transform:none}.project-art{border-radius:22px}.project-meta h3{letter-spacing:-.045em}.project-tags span{border-radius:7px}.discovery-card:nth-child(n){transform:none}.discovery-card:hover{transform:translateY(-5px)}.discovery-card{min-height:260px}.lab-section{position:relative}.lab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:42px}.lab-card{border:1px solid #ffffff20;border-radius:22px;overflow:hidden;background:#141b29}.lab-art{display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:290px;padding:22px;color:#cbe9e1;background:#10282b}.lab-top{display:flex;justify-content:space-between;gap:8px;font:10px monospace;letter-spacing:.08em}.lab-big{font:500 64px/1 var(--display);letter-spacing:-.07em}.lab-big span{display:block;font:12px var(--font);letter-spacing:0}.lab-pipeline{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:11px}.lab-pipeline span{border:1px solid currentColor;padding:8px;border-radius:6px}.lab-bars{display:flex;align-items:end;gap:6px;height:55px}.lab-bars i{flex:1;background:#83d3b7;border-radius:3px 3px 0 0}.bar-20{height:20%}.bar-55{height:55%}.bar-35{height:35%}.bar-75{height:75%}.bar-40{height:40%}.bar-90{height:90%}.bar-60{height:60%}.bar-30{height:30%}.bar-85{height:85%}.bar-48{height:48%}.bar-65{height:65%}.bar-95{height:95%}.lab-art>small{font:9px monospace;opacity:.8}.media-art{background:#24213b;color:#dfd4ff}.media-frame{border:1px solid #aa9cd5;border-radius:12px;width:110px;aspect-ratio:9/13;margin:auto;padding:12px;display:grid;align-content:center;gap:10px;background:#39345a}.media-frame strong{font-size:18px;line-height:1.1}.media-frame>span{font-size:9px}.media-wave{font-size:13px;color:#d0baff}.media-sub{background:#f1e4ff;color:#221b3c;padding:4px}.puzzle-art{background:#302a20;color:#ffe0ac}.lab-puzzle{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;width:140px;margin:auto}.lab-puzzle span{display:grid;place-items:center;aspect-ratio:1;border:1px solid #ffc87977;border-radius:6px;background:#ffe0ac12;font:22px var(--display)}.lab-body{padding:24px;display:grid;gap:12px}.lab-body h3{font:500 25px var(--display);margin:0}.lab-body p{font-size:14px;line-height:1.65;color:#b5bac5;margin:0}.lab-body .project-tags{display:flex;flex-wrap:wrap;justify-content:flex-start}.lab-body>a{color:var(--link-blue);font-size:13px;font-weight:600;margin-top:10px}.hero-bottom>p{max-width:600px}@media(max-width:950px){.lab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.lab-grid{grid-template-columns:1fr}.rh-pnav{font-size:1.1cqw}.lab-art{min-height:260px}}
 
-/* The photographic atlas from the original edition anchors the project index. */
+/* Float the navigation above a full-viewport photographic atlas. */
+body > .nav {
+  position: fixed;
+  inset-inline: 0;
+  margin: 0 auto;
+}
 .atlas-cover {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  margin: 28px auto 0;
-  width: min(94%, 1600px);
-  border: 1px solid #2c3845;
-  border-radius: 22px;
-  background: #0c1420;
+  display: grid;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: #080d18;
   color: #f2f4ec;
 }
 .atlas-image {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(90deg, #0c1420 15%, #0c1420eb 34%, transparent 74%),
-    url('assets/earth-at-night.jpg') 70% center / cover;
+  overflow: hidden;
+  pointer-events: none;
 }
-.cover-copy { padding: clamp(38px, 5.4vw, 88px); max-width: 650px; }
+.atlas-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #080d18e8, #080d1899 34%, transparent 67%),
+    linear-gradient(0deg, #080d18 0%, transparent 18%);
+}
+.atlas-plane {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: max(104%, 184vh);
+  width: max(104%, 184svh);
+  aspect-ratio: 2;
+  translate: -50% -50%;
+  background: url('assets/earth-at-night.jpg') center / 100% 100%;
+  animation: atlas-float 12s ease-in-out infinite alternate;
+}
+.atlas-light, .atlas-spot {
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  filter: brightness(1.8) saturate(1.3);
+}
+.atlas-light {
+  /* Reveal starts at the Moroccan Atlantic coast on the 2:1 projection. */
+  animation: atlas-dawn 5s cubic-bezier(.25,.6,.35,1) both;
+}
+.atlas-spot {
+  opacity: 0;
+  filter: brightness(3) saturate(1.4);
+  mask-image: radial-gradient(circle 145px at var(--spot-x,50%) var(--spot-y,50%), black 12%, transparent 100%);
+  transition: opacity .2s;
+}
+.atlas-cover.spot-active .atlas-spot { opacity: 1; }
+@keyframes atlas-dawn {
+  from { clip-path: circle(0% at 47.33% 33.10%); }
+  to { clip-path: circle(100% at 47.33% 33.10%); }
+}
+@keyframes atlas-float {
+  from { transform: translateY(-7px); }
+  to { transform: translateY(7px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atlas-plane, .atlas-light { animation: none; }
+  .atlas-spot { transition: none; }
+}
+.cover-copy { padding: clamp(140px, 18vh, 220px) 7vw 9vh; max-width: 840px; }
 .cover-copy .eyebrow { color: #becdd9; }
 .cover-copy h1 { margin: 24px 0; font: 500 clamp(72px, 8.5vw, 138px)/.86 var(--display); letter-spacing: -.08em; }
 .cover-copy em { color: #c7d5ed; font-family: Georgia, serif; font-weight: 400; }
@@ -140,12 +192,49 @@ body>.nav:hover,body>.nav:focus-within{animation-play-state:paused}
 .demo-strip span { color: var(--muted); }
 #work, #research, #arcade { scroll-margin-top: 105px; }
 @media (max-width: 700px) {
-  .atlas-cover { margin-top: 16px; }
-  .atlas-image { background-position: center, 68% center; }
-  .cover-copy { padding: 38px 22px; background: linear-gradient(90deg,#0c1420e6,#0c142077); }
+  .atlas-plane { top: 40%; width: max(175%, 98svh); }
+  .atlas-image::after { background: linear-gradient(0deg, #080d18 10%, #080d18bf 40%, transparent 72%); }
+  .atlas-cover { align-items: end; }
+  .cover-copy { padding: 125px 7vw max(8svh, 40px); }
   .demo-strip { display: grid; grid-template-columns: repeat(2,1fr); gap: 4px 14px; margin-bottom: 22px; }
   .demo-strip strong { grid-column: 1/-1; }
 }
 .rise-art:has(.storefront-shot) { display: grid; place-items: center; background: #9da99e; height: auto; min-height: 0; padding: clamp(24px, 5vw, 76px) 7%; }
 .storefront-shot { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 12px 35px #21352938; }
 .rise-art .art-caption { background: #243a31; color: white; padding: 4px 10px; border-radius: 3px; }
+@media (max-height: 540px) and (min-width: 701px) {
+  .cover-copy { padding: 104px 7vw 20px; }
+  .cover-copy h1 { margin: 10px 0; font-size: clamp(48px, 8vw, 68px); }
+  .cover-summary { margin: 8px 0; max-width: 62ch; }
+  .cover-link { margin-top: 4px; padding-block: 8px; }
+}
+
+/* Keep the archive aligned to the viewport, including on ultrawide displays. */
+:root { --archive-gutter: clamp(16px, 2.25vw, 48px); }
+body > .nav { max-width: none; }
+.section-pad, footer { padding-inline: var(--archive-gutter); }
+.demo-strip { width: auto; margin-inline: var(--archive-gutter); }
+.cover-copy {
+  max-width: none;
+  padding-inline: max(var(--archive-gutter), 5vw);
+}
+.atlas-plane { width: max(104%, 210svh); top: 50%; }
+@media (min-width: 1500px) {
+  .work {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--archive-gutter);
+    align-items: start;
+  }
+  .work > :is(.section-heading, .project-pair, .work-note) { grid-column: 1 / -1; }
+  .work > .project-pair { gap: var(--archive-gutter); }
+  .work .project-art { height: clamp(440px, 26vw, 720px); }
+  .work .rise-art { padding: 20px; }
+  .work .storefront-shot { width: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+  .work .rise-art { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  .atlas-image::after {
+    background: linear-gradient(0deg, #080d18ec, #080d18a8 34%, transparent 68%);
+  }
+}
