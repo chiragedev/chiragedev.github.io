@@ -147,18 +147,43 @@ body > .nav {
   width: max(104%, 184svh);
   aspect-ratio: 2;
   translate: -50% -50%;
-  background: url('assets/earth-at-night.jpg') center / 100% 100%;
+  container-type: inline-size;
+  --night-photo: url('assets/earth-at-night.jpg') center / 100% 100% no-repeat;
+  background: linear-gradient(#080d18c9, #080d18c9), var(--night-photo);
   animation: atlas-float 12s ease-in-out infinite alternate;
 }
-.atlas-light, .atlas-spot {
+.atlas-plane::before, .atlas-light, .atlas-spot {
   position: absolute;
   inset: 0;
-  background: inherit;
-  filter: brightness(1.8) saturate(1.3);
+  background: var(--night-photo);
+}
+.atlas-plane::before {
+  /* The seven permanently lit cities from the original night atlas. */
+  content: "";
+  --city-radius: max(8px, .8cqw);
+  mask-image:
+    radial-gradient(circle var(--city-radius) at 47.334% 33.096%, black 15%, #000b 45%, transparent),
+    radial-gradient(circle var(--city-radius) at 47.892% 31.348%, black 15%, #000b 45%, transparent),
+    radial-gradient(circle var(--city-radius) at 48.097% 31.099%, black 15%, #000b 45%, transparent),
+    radial-gradient(circle var(--city-radius) at 47.775% 32.428%, black 15%, #000b 45%, transparent),
+    radial-gradient(circle var(--city-radius) at 48.610% 31.101%, black 15%, #000b 45%, transparent),
+    radial-gradient(circle var(--city-radius) at 48.379% 30.134%, black 15%, #000b 45%, transparent),
+    radial-gradient(circle var(--city-radius) at 49.469% 30.733%, black 15%, #000b 45%, transparent);
+  filter: saturate(.78) brightness(1.25);
+}
+@property --atlas-edge {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
 }
 .atlas-light {
-  /* Reveal starts at the Moroccan Atlantic coast on the 2:1 projection. */
-  animation: atlas-dawn 5s cubic-bezier(.25,.6,.35,1) both;
+  --feather: max(55px, 9cqw);
+  --atlas-edge: calc(100% + var(--feather));
+  mask-image: radial-gradient(circle farthest-corner at 47.334% 33.096%,
+    black max(0px, calc(var(--atlas-edge) - var(--feather))), transparent var(--atlas-edge));
+  filter: saturate(.78) brightness(1.25);
+  opacity: .55;
+  animation: atlas-dawn 10.5s cubic-bezier(.333333, 0, .666667, 1) both;
 }
 .atlas-spot {
   opacity: 0;
@@ -168,8 +193,8 @@ body > .nav {
 }
 .atlas-cover.spot-active .atlas-spot { opacity: 1; }
 @keyframes atlas-dawn {
-  from { clip-path: circle(0% at 47.33% 33.10%); }
-  to { clip-path: circle(100% at 47.33% 33.10%); }
+  from { --atlas-edge: 35px; }
+  to { --atlas-edge: calc(100% + var(--feather)); }
 }
 @keyframes atlas-float {
   from { transform: translateY(-7px); }
