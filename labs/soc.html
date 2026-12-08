@@ -1,1 +1,95 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'"><title>Mini SOC | Project Archive</title><link rel="stylesheet" href="lab.css"><script src="lab.js" defer></script></head><body><header><a href="../index.html#research">← Project archive</a><span class="pill">OFFLINE INTERACTIVE DEMO</span></header><main><p class="label">01 / DETECTION ENGINEERING</p><h1>Mini SOC lab.</h1><p>Explore how endpoint telemetry becomes a security alert. This browser demonstration uses synthetic events; it does not connect to Wazuh or execute attacks.</p><div class="layout" id="soc-lab"><section class="panel"><h2>Simulate telemetry</h2><div class="controls"><label for="scenario">Scenario</label><select id="scenario"><option value="auth">Repeated failed logons</option><option value="registry">Registry autostart change</option><option value="service">New service installation</option><option value="normal">Normal process start</option></select><button id="run">Generate synthetic event</button><button id="reset">Reset dashboard</button></div><p>Endpoint → Sysmon / Windows logs → Wazuh rules → MITRE ATT&CK</p><small>Rule mappings reflect the documented Mini SOC project. The browser model is simplified.</small></section><section class="panel"><h2>Alert stream</h2><div class="metric" id="count">0</div><p>Matched alerts · <span id="events">0</span> events processed</p><div class="log" id="log" aria-live="polite"><p>No events yet.</p></div></section></div></main><footer><small>Project archive · Synthetic data only · No external requests</small></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="A browser-based security operations desk for triaging synthetic Windows endpoint alerts.">
+  <title>Mini SOC · Detection Desk</title>
+  <link rel="stylesheet" href="soc-desk.css">
+  <script src="soc-desk.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#desk">Skip to analyst desk</a>
+  <header class="topbar"><div class="shell top-inner">
+    <a class="back" href="../index.html#research"><span aria-hidden="true">←</span> Project archive</a>
+    <span class="environment"><span aria-hidden="true"></span> Synthetic environment</span>
+  </div></header>
+  <main class="shell" id="desk">
+    <section class="intro" aria-labelledby="desk-title">
+      <div>
+        <p class="eyebrow">01 / Detection engineering</p>
+        <h1 id="desk-title">Mini SOC<span>.</span></h1>
+        <p class="lede">Triage endpoint alerts, inspect supporting evidence, and document a disposition in a simulated analyst workspace.</p>
+      </div>
+      <div class="source-card"><p class="eyebrow">Signal path</p><p>Windows events <span aria-hidden="true">→</span> Wazuh rules <span aria-hidden="true">→</span> ATT&amp;CK</p><small>Illustrative event records. No live monitoring or network access.</small></div>
+    </section>
+    <dl class="metrics" aria-label="Workspace totals">
+      <div><dt>Open alerts</dt><dd id="total-open">0</dd><small>New or in review</small></div>
+      <div><dt>High priority</dt><dd id="total-high">0</dd><small>High-severity alerts still open</small></div>
+      <div><dt>Events observed</dt><dd id="total-events">0</dd><small>Includes unmatched telemetry</small></div>
+      <div><dt>Reviewed alerts</dt><dd id="total-reviewed">0</dd><small>Confirmed or closed as benign</small></div>
+    </dl>
+    <section class="scenario panel" aria-label="Generate synthetic events">
+      <div><h2>Scenario replay</h2><p>Add synthetic evidence to practice reviewing it.</p></div>
+      <div class="scenario-actions">
+        <label for="scenario"><span class="sr-only">Replay scenario</span>
+          <select id="scenario">
+            <option value="auth">Authentication anomaly</option>
+            <option value="registry">Startup setting change</option>
+            <option value="service">Unexpected service registration</option>
+            <option value="group">Local admin group change</option>
+            <option value="audit">Audit policy change</option>
+            <option value="normal">Routine process start · no alert</option>
+          </select>
+        </label>
+        <button id="run" type="button" class="primary">Replay event</button>
+      </div>
+    </section>
+    <div class="workspace">
+      <section class="panel queue" aria-labelledby="queue-title">
+        <div class="panel-head"><div><p class="eyebrow">01 / Intake</p><h2 id="queue-title">Analyst queue</h2></div><button id="export" type="button">Export JSON</button></div>
+        <div class="filters">
+          <label class="search">Search<input type="search" id="search" placeholder="Alert, host or rule ID"></label>
+          <label>Severity<select id="severity"><option value="">All severities</option><option>High</option><option>Medium</option><option>Low</option></select></label>
+          <label>Status<select id="status-filter"><option value="">All statuses</option><option>New</option><option>In review</option><option>Confirmed</option><option>Benign</option></select></label>
+        </div>
+        <div class="results"><p id="results-count"></p><button id="order" type="button">Sort: newest first</button></div>
+        <ol class="alerts" id="alerts" aria-label="Matching alerts"></ol>
+      </section>
+      <section class="panel detail" aria-labelledby="detail-title">
+        <div class="panel-head"><div><p class="eyebrow">02 / Investigation</p><h2 id="detail-title" tabindex="-1">Alert details</h2></div><span id="detail-badge" class="severity" hidden></span></div>
+        <div id="detail-content" hidden>
+          <p id="detail-summary"></p>
+          <dl id="detail-meta" class="facts"></dl>
+          <h3>Evidence timeline</h3>
+          <ol id="evidence" class="timeline"></ol>
+          <details><summary>Raw synthetic event</summary><pre id="raw"></pre></details>
+          <section class="disposition" aria-labelledby="triage-title">
+            <h3 id="triage-title">Triage decision</h3>
+            <label for="decision">Disposition</label>
+            <select id="decision"><option>New</option><option>In review</option><option>Confirmed</option><option>Benign</option></select>
+            <label for="note">Analyst note <small>Optional · saved in this browser</small></label>
+            <textarea id="note" maxlength="500" rows="3" placeholder="What supports your decision?"></textarea>
+            <button type="button" id="save" class="primary">Save triage</button>
+          </section>
+        </div>
+        <p id="detail-empty" class="empty">Select an alert in the analyst queue to inspect its evidence.</p>
+      </section>
+    </div>
+    <section class="panel event-panel" aria-labelledby="event-title">
+      <div class="panel-head"><div><p class="eyebrow">03 / Telemetry</p><h2 id="event-title">Recent event activity</h2></div></div>
+      <ol id="event-list" class="timeline"></ol>
+    </section>
+    <dialog id="reset-dialog" aria-labelledby="reset-title">
+      <h2 id="reset-title">Reset this workspace?</h2>
+      <p>This removes your triage notes and replayed events from this browser and restores the sample data.</p>
+      <div class="dialog-actions"><button type="button" id="reset-cancel" autofocus>Cancel</button><button type="button" class="primary" id="reset-confirm">Reset sample data</button></div>
+    </dialog>
+    <p id="announcement" class="sr-only" role="status"></p>
+    <div id="toast" class="toast" hidden></div>
+    <noscript><p class="panel no-js">Enable JavaScript to use the local simulation.</p></noscript>
+  </main>
+  <footer class="shell"><p>Training demo. Decisions and exports apply only to synthetic cases.</p><button type="button" id="reset">Reset workspace</button></footer>
+</body>
+</html>

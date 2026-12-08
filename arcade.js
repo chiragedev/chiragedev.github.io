@@ -90,13 +90,44 @@
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)schedule();});
   addEventListener('resize',()=>{draw();}); stats();draw();
   // Every shuffle is a sequence of valid moves, so every board is solvable.
-  let board=[1,2,3,4,5,6,7,8,0], moves=0, seconds=0, puzzleStarted=false, solved=false;
+  const goal=[1,2,3,4,5,6,7,8,0];
+  let board=goal.slice(), opening=board.slice(), history=[], moves=0, seconds=0, puzzleStarted=false, solved=false;
   const grid=root.querySelector('.puzzle-board'),puzzleStatus=root.querySelector('#puzzle-status');
   const tiles=Array.from({length:9},(_,i)=>{const b=document.createElement('button');b.className='puzzle-tile';b.addEventListener('click',()=>move(i));grid.append(b);return b;});
   const neighbors=blank=>[blank-3,blank+3,blank%3>0?blank-1:-1,blank%3<2?blank+1:-1].filter(n=>n>=0&&n<9);
-  function paint(){tiles.forEach((tile,i)=>{tile.textContent=board[i]||'';tile.disabled=board[i]===0;tile.setAttribute('aria-label',board[i]?`Move tile ${board[i]}`:'Empty space');tile.classList.remove('hint-tile');});root.querySelector('#puzzle-moves').textContent=moves;root.querySelector('#puzzle-time').textContent=`${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`;grid.classList.toggle('is-solved',solved);}
-  function shuffle(){board=[1,2,3,4,5,6,7,8,0];let previous=-1;for(let i=0;i<28;i++){const blank=board.indexOf(0),options=neighbors(blank).filter(n=>n!==previous),next=options[Math.floor(Math.random()*options.length)];[board[blank],board[next]]=[board[next],board[blank]];previous=blank;}if(board.every((v,i)=>v===(i+1)%9))return shuffle();moves=seconds=0;puzzleStarted=solved=false;puzzleStatus.textContent='Arrange 1–8 in order. Tap a tile beside the empty space.';paint();}
-  function move(index){if(solved)return;const blank=board.indexOf(0);if(!neighbors(blank).includes(index)){puzzleStatus.textContent='Choose a tile next to the empty space.';return;}[board[index],board[blank]]=[board[blank],board[index]];moves++;puzzleStarted=true;solved=board.every((v,i)=>v===(i+1)%9);puzzleStatus.textContent=solved?`Beautifully solved. ${moves} moves in ${seconds} seconds.`:'One move closer.';paint();tiles[blank].focus({preventScroll:true});}
+  const difficulty = root.querySelector('#puzzle-difficulty');
+  const undo = root.querySelector('#puzzle-undo');
+  function paint(){tiles.forEach((tile,i)=>{tile.textContent=board[i]||'';tile.disabled=board[i]===0;tile.setAttribute('aria-label',board[i]?`Move tile ${board[i]}`:'Empty space');tile.classList.remove('hint-tile');});root.querySelector('#puzzle-moves').textContent=moves;root.querySelector('#puzzle-time').textContent=`${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`;grid.classList.toggle('is-solved',solved);undo.disabled=history.length===0;}
+  function resetBoard(note) {
+    board=opening.slice(); history=[]; moves=seconds=0; puzzleStarted=solved=false;
+    puzzleStatus.textContent=note; paint();
+  }
+  function shuffle(){
+    const length={practice:8,standard:26,challenge:56}[difficulty.value]??26;
+    let preferred;
+    for(let attempt=0;attempt<9;attempt++){
+      let previous=-1;
+      const candidate=goal.slice();
+      for(let i=0;i<length;i++){
+        const blank=candidate.indexOf(0),options=neighbors(blank).filter(n=>n!==previous),next=options[Math.floor(Math.random()*options.length)];
+        [candidate[blank],candidate[next]]=[candidate[next],candidate[blank]];
+        previous=blank;
+      }
+      if(!preferred || heuristic(candidate)>heuristic(preferred)) preferred=candidate;
+      if(difficulty.value==='practice' && heuristic(preferred)>0) break;
+    }
+    opening=heuristic(preferred)>0?preferred:[1,2,3,4,5,6,7,0,8];
+    const label=difficulty.options[difficulty.selectedIndex].text;
+    resetBoard(label+' board. Arrange 1–8 in order by moving a tile beside the empty space.');
+  }
+  function move(index){if(solved)return;const blank=board.indexOf(0);if(!neighbors(blank).includes(index)){puzzleStatus.textContent='Choose a tile next to the empty space.';return;}history.push(board.slice());[board[index],board[blank]]=[board[blank],board[index]];moves++;puzzleStarted=true;solved=board.every((v,i)=>v===goal[i]);puzzleStatus.textContent=solved?`Puzzle solved in ${moves} moves and ${seconds} seconds.`:'Tile moved.';paint();tiles[blank].focus({preventScroll:true});}
+  undo.addEventListener('click',()=>{
+    if(!history.length) return;
+    board=history.pop(); moves--; solved=false; puzzleStatus.textContent='Last move undone.'; paint();
+    if(undo.disabled) root.querySelector('#puzzle-hint').focus({preventScroll:true});
+  });
+  difficulty.addEventListener('change',shuffle);
+  root.querySelector('#puzzle-restart').addEventListener('click',()=>resetBoard('Opening board restored.'));
   grid.addEventListener('keydown',event=>{const blank=board.indexOf(0),delta={ArrowUp:-3,ArrowDown:3,ArrowLeft:-1,ArrowRight:1}[event.key];if(delta===undefined)return;event.preventDefault();const target=blank+delta;if(neighbors(blank).includes(target))move(target);});
   setInterval(()=>{if(puzzleStarted&&!solved&&selected==='puzzle'&&arcadeVisible&&!document.hidden){seconds++;root.querySelector('#puzzle-time').textContent=`${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`;}},1000);
   root.querySelector('#puzzle-shuffle').addEventListener('click',shuffle);

@@ -1,1 +1,82 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'"><title>Media automation | Project Archive</title><link rel="stylesheet" href="lab.css"><script src="lab.js" defer></script></head><body><header><a href="../index.html#research">← Project archive</a><span class="pill">OFFLINE INTERACTIVE DEMO</span></header><main><p class="label">02 / MEDIA AUTOMATION</p><h1>From text to video.</h1><p>An interactive illustration of the Python short-form video pipeline. Explore subtitle timing and vertical composition using a sample script. No external posts, speech generation or MP4 rendering occurs here.</p><div class="layout" id="media-lab"><section class="panel"><h2>Composition controls</h2><div class="controls"><label for="story">Sample narration</label><select id="story"><option value="0">A small idea</option><option value="1">A creative workflow</option></select><button id="play">Play subtitle preview</button><label for="seek">Preview position</label><input class="progress" id="seek" type="range" min="0" max="100" value="0"><output id="time">0.0 s</output></div><h2>Pipeline</h2><div class="timeline"><div>01 · Text selection</div><div>02 · Speech synthesis</div><div>03 · Word-level alignment</div><div>04 · FFmpeg composition</div></div></section><section class="panel"><div class="video"><small>STORY / SAMPLE</small><strong id="video-title">A small idea.</strong><div class="subtitle" id="subtitle" aria-live="off"></div><small>1080 × 1920 / CONCEPT PREVIEW</small></div></section></div></main><footer><small>Project archive · Synthetic data only · No external requests</small></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="description" content="An interactive composition studio for a text-to-short-video pipeline.">
+  <title>Story Studio | Project Archive</title>
+  <link rel="stylesheet" href="../fonts.css">
+  <link rel="stylesheet" href="media-studio.css">
+  <script src="media-studio.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to studio</a>
+  <header class="topbar">
+    <a href="../index.html#research" class="back">← Project archive</a>
+    <span class="top-brand">STORY / STUDIO</span>
+    <span class="offline"><i></i> Local demo</span>
+  </header>
+  <main id="main">
+    <div class="intro">
+      <div><p class="kicker">MEDIA AUTOMATION / WORKSPACE 02</p><h1>Story Studio<span>.</span></h1><p>Turn a short Reddit-style story into a timed storyboard. Tune the framing and captions, then export the files for a rendering pipeline.</p></div>
+      <div class="intro-note"><strong>Preview, not a render</strong><span>Runs locally. Sample stories are fictional. No Reddit access, speech synthesis, or video export.</span></div>
+    </div>
+    <div class="workspace">
+      <section class="panel editor" aria-labelledby="script-heading">
+        <div class="panel-title"><span class="step">01</span><div><p class="kicker">SOURCE</p><h2 id="script-heading">Script editor</h2></div></div>
+        <label for="story">Sample story</label>
+        <select id="story"><option value="bakery">The bakery shift</option><option value="design">The stubborn prototype</option><option value="commute">The quiet commute</option><option value="custom">Custom script</option></select>
+        <label for="story-title">On-screen title</label>
+        <input id="story-title" maxlength="56" autocomplete="off">
+        <label for="script">Narration <span>One scene per line</span></label>
+        <textarea id="script" rows="8" maxlength="2400" spellcheck="true"></textarea>
+        <p class="hint"><output id="word-count">0 words</output> · Edits stay in this tab.</p>
+        <div class="panel-title secondary"><span class="step">02</span><div><p class="kicker">COMPOSITION</p><h2>Format &amp; captions</h2></div></div>
+        <div class="options">
+          <div><label for="format">Aspect ratio</label><select id="format"><option value="vertical">9:16 · Vertical</option><option value="square">1:1 · Square</option><option value="landscape">16:9 · Landscape</option></select></div>
+          <div><label for="pace">Narration pace</label><select id="pace"><option value="125">Deliberate · 125 wpm</option><option value="155" selected>Natural · 155 wpm</option><option value="185">Fast · 185 wpm</option></select></div>
+          <div><label for="caption-style">Caption style</label><select id="caption-style"><option value="boxed">Boxed</option><option value="clean">Clean</option><option value="accent">Accent</option></select></div>
+          <div><label for="caption-position">Caption position</label><select id="caption-position"><option value="bottom">Lower third</option><option value="middle">Center</option></select></div>
+          <div><label for="palette">Background</label><select id="palette"><option value="violet">Violet grid</option><option value="ocean">Ocean blue</option><option value="ember">Warm dusk</option></select></div>
+          <div><label for="cue-size">Caption density</label><select id="cue-size"><option value="4">Compact · 4 words</option><option value="6" selected>Standard · 6 words</option><option value="9">Extended · 9 words</option></select></div>
+        </div>
+      </section>
+      <section class="panel preview" aria-labelledby="preview-heading">
+        <div class="panel-title"><span class="step">03</span><div><p class="kicker">PLAYER</p><h2 id="preview-heading">Composition preview</h2></div><span id="dimensions" class="badge">1080 × 1920</span></div>
+        <div class="canvas"><div class="frame" id="frame" data-format="vertical" data-style="boxed" data-position="bottom" data-palette="violet">
+          <span class="frame-watermark">STORY STUDIO</span>
+          <div class="frame-title" id="frame-title"></div>
+          <div class="frame-captions" id="caption"></div>
+          <span class="frame-index" id="frame-index"></span>
+        </div></div>
+        <div class="transport">
+          <button id="play" type="button">Play</button><label class="sr-only" for="seek">Preview position in seconds</label><input type="range" id="seek" min="0" max="1" value="0" step="0.05"><output id="time" aria-live="off">0:00 / 0:00</output>
+        </div>
+        <p class="hint estimate">Silent preview · timings estimated from word count</p>
+        <div class="delivery">
+          <h3>Delivery spec</h3>
+          <dl>
+            <div><dt>Frame size</dt><dd id="spec-frame">1080 × 1920</dd></div>
+            <div><dt>Estimated length</dt><dd id="spec-length">0.0 s</dd></div>
+            <div><dt>Caption cues</dt><dd id="spec-cues">0</dd></div>
+          </dl>
+        </div>
+      </section>
+    </div>
+    <section class="panel review" aria-labelledby="storyboard-heading">
+      <div class="panel-title"><span class="step">04</span><div><p class="kicker">TIMELINE</p><h2 id="storyboard-heading">Storyboard</h2></div><span class="badge" id="scene-count"></span></div>
+      <ol id="scenes"></ol>
+      <p class="hint" id="empty" hidden>Add narration to generate scenes and captions.</p>
+    </section>
+    <section class="panel exports" aria-labelledby="export-heading">
+      <div class="panel-title"><span class="step">05</span><div><p class="kicker">HANDOFF</p><h2 id="export-heading">Export files</h2></div></div>
+      <p>Download estimated subtitle timings or a render-job configuration. Video and voice must be produced outside this demo.</p>
+      <div class="buttons"><button type="button" data-export="srt">Download SRT</button><button type="button" data-export="vtt">Download WebVTT</button><button type="button" data-export="json">Download job JSON</button></div>
+      <p class="hint" id="export-status" role="status"></p>
+    </section>
+    <noscript><p>Enable JavaScript to use the local editor and preview.</p></noscript>
+  </main>
+  <footer><span>STORY STUDIO / PROJECT ARCHIVE</span><span>Synthetic samples · No external requests</span></footer>
+</body>
+</html>

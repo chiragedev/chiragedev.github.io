@@ -6,15 +6,15 @@
   let ready = false;
   function load() {
     if (runtime) return runtime;
-    if (!document.querySelector('link[href="arcade.css"]')) {
+    if (!document.querySelector('link[href^="arcade.css"]')) {
       const css = document.createElement('link');
       css.rel = 'stylesheet';
-      css.href = 'arcade.css';
+      css.href = 'arcade.css?v=project-index-1';
       document.head.append(css);
     }
     runtime = new Promise((resolve, reject) => {
       const script = document.createElement('script');
-      script.src = 'arcade.js';
+      script.src = 'arcade.js?v=project-index-1';
       script.onload = () => { ready = true; resolve(); };
       script.onerror = () => { runtime = null; script.remove(); reject(); };
       document.head.append(script);

@@ -1043,13 +1043,39 @@ function gameCover(game, i, queue, featured) {
   return button;
 }
 
+const savedGamesKey = 'arcade-swipe.discover.saved.v1';
+const discoverState = { search: '', category: 'All', order: 'featured', savedOnly: false };
+let savedGames = new Set();
+try {
+  const stored = JSON.parse(localStorage.getItem(savedGamesKey) || '[]');
+  if (Array.isArray(stored)) savedGames = new Set(stored.filter(id => typeof id === 'string'));
+} catch { /* Storage is optional. */ }
+
+function bookmarkIcon() {
+  const xmlns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(xmlns, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  const outline = document.createElementNS(xmlns, 'path');
+  outline.setAttribute('d', 'M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z');
+  svg.append(outline);
+  return svg;
+}
+
 function openDiscover() {
   const search = document.createElement('input');
   search.type = 'search';
   search.className = 'search-box';
-  search.placeholder = 'Search games';
+  search.placeholder = 'Search by title or genre';
+  search.value = discoverState.search;
   search.setAttribute('aria-label', 'Search games');
+  const tools = textBlock('div', '', 'discover-tools');
   const filters = textBlock('div', '', 'filters');
+  filters.setAttribute('role', 'group');
+  filters.setAttribute('aria-label', 'Game genre');
+  const status = textBlock('p', '', 'discover-status');
+  status.setAttribute('role', 'status');
+  status.setAttribute('aria-live', 'polite');
   const results = textBlock('div', '', 'cover-grid');
   const categories = {
     All: null,
@@ -1057,28 +1083,82 @@ function openDiscover() {
     Skill: /skill|dexterity|physics|arcade|downhill/i,
     Puzzle: /puzzle|word|math|observation|strategy|logic/i,
   };
-  let selected = 'All';
+  const savedToggle = actionButton('Saved only', () => {
+    discoverState.savedOnly = !discoverState.savedOnly;
+    update();
+  }, 'discover-saved');
+  const orderLabel = textBlock('label', 'Sort ', 'discover-sort');
+  const order = document.createElement('select');
+  for (const [key, label] of [['featured', 'Featured'], ['title', 'Title A–Z']]) order.append(new Option(label, key));
+  order.value = discoverState.order;
+  order.addEventListener('change', () => { discoverState.order = order.value; update(); });
+  orderLabel.append(order);
+  tools.append(savedToggle, orderLabel);
   function update() {
-    const query = search.value.trim().toLowerCase();
-    const filter = categories[selected];
+    const query = discoverState.search.trim().toLowerCase();
+    const filter = categories[discoverState.category];
     const queue = [];
-    const cards = games.flatMap((game, i) =>
-      (!filter || filter.test(game.genre)) && [game.title, game.genre, game.keywords].join(' ').toLowerCase().includes(query)
-        ? [gameCover(game, i, queue, !query && selected === 'All' && i === 0)] : []);
-    results.replaceChildren(...(cards.length ? cards : [textBlock('p', 'No matching games.', 'hub-copy')]));
+    const matches = games.map((game, i) => ({ game, i })).filter(({ game }) =>
+      (!filter || filter.test(game.genre)) &&
+      (!discoverState.savedOnly || savedGames.has(game.id)) &&
+      [game.title, game.genre, game.keywords].join(' ').toLowerCase().includes(query)
+    );
+    if (discoverState.order === 'title') matches.sort((a, b) => a.game.title.localeCompare(b.game.title));
+    savedToggle.setAttribute('aria-pressed', String(discoverState.savedOnly));
+    status.textContent = matches.length === 1 ? '1 game' : matches.length + ' games';
+    const cards = matches.map(({ game, i }) => {
+      const featured = !query && discoverState.category === 'All' && !discoverState.savedOnly && discoverState.order === 'featured' && i === 0;
+      const wrapper = textBlock('div', '', featured ? 'discover-card discover-featured' : 'discover-card');
+      const cover = gameCover(game, i, queue, featured);
+      const save = actionButton('', () => {
+        const isSaved = savedGames.has(game.id);
+        if (isSaved) savedGames.delete(game.id);
+        else savedGames.add(game.id);
+        let persistence = '';
+        try { localStorage.setItem(savedGamesKey, JSON.stringify([...savedGames])); }
+        catch { persistence = ' Changes last until you close this session.'; }
+        if (discoverState.savedOnly && isSaved) {
+          update();
+          if (document.activeElement === document.body) savedToggle.focus({ preventScroll: true });
+        }
+        const action = isSaved ? 'Removed ' + game.title + ' from saved games.' : 'Saved ' + game.title + '.';
+        status.textContent = action + persistence;
+        save.setAttribute('aria-pressed', String(!isSaved));
+      }, 'discover-bookmark');
+      save.setAttribute('aria-label', 'Save ' + game.title);
+      save.setAttribute('aria-pressed', String(savedGames.has(game.id)));
+      save.append(bookmarkIcon());
+      wrapper.append(cover, save);
+      return wrapper;
+    });
+    if (cards.length) results.replaceChildren(...cards);
+    else {
+      const noResults = textBlock('div', '', 'discover-empty');
+      const help = discoverState.savedOnly && !savedGames.size
+        ? 'No saved games yet. Select a bookmark on any game to save it.'
+        : 'No games match these filters.';
+      noResults.append(textBlock('p', help, 'hub-copy'), actionButton('Clear filters', () => {
+        Object.assign(discoverState, { search: '', category: 'All', savedOnly: false });
+        search.value = '';
+        for (const control of filters.children) control.setAttribute('aria-pressed', String(control.textContent === 'All'));
+        update();
+        search.focus({ preventScroll: true });
+      }, 'button secondary'));
+      results.replaceChildren(noResults);
+    }
     scheduleCoverQueue(queue);
   }
   for (const category of Object.keys(categories)) {
     const button = actionButton(category, () => {
-      selected = category;
+      discoverState.category = category;
       for (const control of filters.children) control.setAttribute('aria-pressed', String(control === button));
       update();
     }, '');
-    button.setAttribute('aria-pressed', String(selected === category));
+    button.setAttribute('aria-pressed', String(discoverState.category === category));
     filters.append(button);
   }
-  search.addEventListener('input', update);
-  openHub('browse', 'Discover', games.length + ' games available offline', [search, filters, results]);
+  search.addEventListener('input', () => { discoverState.search = search.value; update(); });
+  openHub('browse', 'Discover', games.length + ' games available offline', [search, tools, filters, status, results]);
   update();
 }
 
