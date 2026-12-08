@@ -1,6 +1,6 @@
-# Abderrahman Chirage — Portfolio
+# RiseHub HQ — Project archive
 
-Static GitHub Pages portfolio with an interactive night map, floating glass navigation, four interactive project editions and three lazy-loaded arcade games.
+Static project showcase with four interactive project editions and three lazy-loaded arcade games.
 
 ## Interactive editions
 
