@@ -125,59 +125,14 @@ body > .nav {
   background: #080d18;
   color: #f2f4ec;
 }
+/* Restore the previous atlas lighting while keeping the full-height layout. */
 .atlas-image {
   position: absolute;
   z-index: -1;
   inset: 0;
-  overflow: hidden;
   pointer-events: none;
-}
-.atlas-image::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, #080d18e8, #080d1899 34%, transparent 67%),
-    linear-gradient(0deg, #080d18 0%, transparent 18%);
-}
-.atlas-plane {
-  position: absolute;
-  left: 50%;
-  top: 52%;
-  width: max(104%, 184vh);
-  width: max(104%, 184svh);
-  aspect-ratio: 2;
-  translate: -50% -50%;
-  background: url('assets/earth-at-night.jpg') center / 100% 100%;
-  animation: atlas-float 12s ease-in-out infinite alternate;
-}
-.atlas-light, .atlas-spot {
-  position: absolute;
-  inset: 0;
-  background: inherit;
-  filter: brightness(1.8) saturate(1.3);
-}
-.atlas-light {
-  /* Reveal starts at the Moroccan Atlantic coast on the 2:1 projection. */
-  animation: atlas-dawn 5s cubic-bezier(.25,.6,.35,1) both;
-}
-.atlas-spot {
-  opacity: 0;
-  filter: brightness(3) saturate(1.4);
-  mask-image: radial-gradient(circle 145px at var(--spot-x,50%) var(--spot-y,50%), black 12%, transparent 100%);
-  transition: opacity .2s;
-}
-.atlas-cover.spot-active .atlas-spot { opacity: 1; }
-@keyframes atlas-dawn {
-  from { clip-path: circle(0% at 47.33% 33.10%); }
-  to { clip-path: circle(100% at 47.33% 33.10%); }
-}
-@keyframes atlas-float {
-  from { transform: translateY(-7px); }
-  to { transform: translateY(7px); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .atlas-plane, .atlas-light { animation: none; }
-  .atlas-spot { transition: none; }
+  background: linear-gradient(90deg, #0c1420 15%, #0c1420eb 34%, transparent 74%),
+    url('assets/earth-at-night.jpg') 70% center / cover;
 }
 .cover-copy { padding: clamp(140px, 18vh, 220px) 7vw 9vh; max-width: 840px; }
 .cover-copy .eyebrow { color: #becdd9; }
@@ -192,10 +147,9 @@ body > .nav {
 .demo-strip span { color: var(--muted); }
 #work, #research, #arcade { scroll-margin-top: 105px; }
 @media (max-width: 700px) {
-  .atlas-plane { top: 40%; width: max(175%, 98svh); }
-  .atlas-image::after { background: linear-gradient(0deg, #080d18 10%, #080d18bf 40%, transparent 72%); }
+  .atlas-image { background-position: center, 68% center; }
   .atlas-cover { align-items: end; }
-  .cover-copy { padding: 125px 7vw max(8svh, 40px); }
+  .cover-copy { padding: 32px 7vw max(8svh, 40px); background: linear-gradient(90deg, #0c1420e6, #0c142077); }
   .demo-strip { display: grid; grid-template-columns: repeat(2,1fr); gap: 4px 14px; margin-bottom: 22px; }
   .demo-strip strong { grid-column: 1/-1; }
 }
@@ -218,7 +172,6 @@ body > .nav { max-width: none; }
   max-width: none;
   padding-inline: max(var(--archive-gutter), 5vw);
 }
-.atlas-plane { width: max(104%, 210svh); top: 50%; }
 @media (min-width: 1500px) {
   .work {
     display: grid;
@@ -233,8 +186,62 @@ body > .nav { max-width: none; }
   .work .storefront-shot { width: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
   .work .rise-art { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
 }
-@media (max-width: 700px) {
-  .atlas-image::after {
-    background: linear-gradient(0deg, #080d18ec, #080d18a8 34%, transparent 68%);
-  }
+
+/* Archive finishing pass: clear entry points without covering the atlas. */
+.cover-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
+.cover-kicker > span {
+  width: 22px;
+  height: 1px;
+  background: #b5c8e5;
+  flex: none;
+}
+.cover-summary { max-width: 39ch; line-height: 1.6; }
+.cover-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 22px; }
+.cover-actions .cover-link, .cover-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 46px;
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 30px;
+  font-weight: 650;
+  font-size: 14px;
+}
+.cover-actions .cover-link { border: 1px solid #eaf0f5; }
+.cover-secondary { color: #eef4ff; background: #0c1523b3; border: 1px solid #aebfd961; }
+.cover-actions .cover-link:hover { background: #cfdef4; }
+.cover-secondary:hover { background: #25364d; border-color: #b1c4e2; }
+.cover-actions a:focus-visible { outline: 2px solid #f4f8ff; outline-offset: 4px; }
+.project-meta .project-kicker {
+  margin: 0 0 8px;
+  color: #bac9e6;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+.project-kicker span { margin-inline: 3px; }
+@media (max-width: 700px) {
+  .cover-copy h1 { font-size: clamp(56px, 13vw, 92px); }
+  .cover-actions { margin-top: 16px; }
+  body > .nav { animation: none; }
+  .mobile-nav:not([hidden]) {
+    max-height: calc(100dvh - 104px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #131d30f5;
+  }
+  .mobile-nav a { display: flex; justify-content: space-between; align-items: center; min-height: 44px; }
+  .mobile-nav .mobile-arcade-link { border-top: 1px solid #b5c8e538; border-radius: 0 0 12px 12px; color: #d2e1ff; }
+}
+@media (max-height: 540px) and (min-width: 701px) {
+  .cover-actions { margin-top: 10px; }
+}
+
+.archive-arrow { flex: none; vertical-align: middle; }
