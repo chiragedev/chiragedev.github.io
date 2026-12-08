@@ -131,8 +131,30 @@ body > .nav {
   z-index: -1;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(90deg, #0c1420 15%, #0c1420eb 34%, transparent 74%),
-    url('assets/earth-at-night.jpg') 70% center / cover;
+  overflow: hidden;
+  --atlas-photo-position: 70% center;
+}
+.atlas-image::before,
+.atlas-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.atlas-image::before {
+  background: url('assets/earth-at-night.jpg') var(--atlas-photo-position) / cover;
+}
+.atlas-image::after {
+  background: linear-gradient(90deg, #0c1420 15%, #0c1420eb 34%, transparent 74%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .atlas-image::before {
+    inset-block: -6px;
+    animation: archive-atlas-float 12s ease-in-out infinite alternate;
+  }
+}
+@keyframes archive-atlas-float {
+  from { transform: translateY(-5px); }
+  to { transform: translateY(5px); }
 }
 .cover-copy { padding: clamp(140px, 18vh, 220px) 7vw 9vh; max-width: 840px; }
 .cover-copy .eyebrow { color: #becdd9; }
@@ -147,7 +169,7 @@ body > .nav {
 .demo-strip span { color: var(--muted); }
 #work, #research, #arcade { scroll-margin-top: 105px; }
 @media (max-width: 700px) {
-  .atlas-image { background-position: center, 68% center; }
+  .atlas-image { --atlas-photo-position: 68% center; }
   .atlas-cover { align-items: end; }
   .cover-copy { padding: 32px 7vw max(8svh, 40px); background: linear-gradient(90deg, #0c1420e6, #0c142077); }
   .demo-strip { display: grid; grid-template-columns: repeat(2,1fr); gap: 4px 14px; margin-bottom: 22px; }
@@ -244,4 +266,6 @@ body > .nav { max-width: none; }
   .cover-actions { margin-top: 10px; }
 }
 
-.archive-arrow { flex: none; vertical-align: middle; }
+.archive-arrow, .ui-symbol { flex: none; vertical-align: middle; }
+.phone-tabs .ui-symbol + .ui-symbol { margin-inline-start: 10px; }
+.demo-strip .ui-symbol { color: var(--muted); }
