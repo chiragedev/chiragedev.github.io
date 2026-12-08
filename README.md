@@ -1,6 +1,6 @@
 # Project Archive — Digital Engineering
 
-Static GitHub Pages portfolio with an floating glass navigation, current RiseHub storefront reconstruction, four interactive project editions and three lazy-loaded arcade games.
+Static GitHub Pages portfolio with a night-atlas cover, floating glass navigation, a live-site RiseHub homepage capture, four interactive project editions and three lazy-loaded arcade games.
 
 ## Interactive editions
 
@@ -16,4 +16,4 @@ All prototype data stays in the visitor’s browser. There are no shared account
 Publish main from the repository root using GitHub Pages. No build server or API keys required. Fonts and images are local. Product photos use the original project and DummyJSON sample catalog; illustrative landscapes are from Unsplash. Motion respects reduced-motion preferences. Games load near the arcade and pause offscreen.
 
 ## Research labs
-Mini SOC and media automation browser demos use synthetic sample data and do not connect to a real SOC or render video files. RiseHub reconstruction uses current storefront design tokens and content; planner artwork is illustrative.
+Mini SOC and media automation browser demos use synthetic sample data and do not connect to a real SOC or render video files. The RiseHub preview shows its production homepage as captured in December 2026.
