@@ -348,4 +348,37 @@ body > .nav { max-width: none; }
   :is(.work,.lab-section,.arcade) > .section-heading > p { margin:0; max-width:37ch; }
 }
 
+#project-dialog .dialog-close {
+  box-sizing: border-box;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  line-height: 1;
+  cursor: pointer;
+}
+#project-dialog .dialog-close:focus-visible { outline: 2px solid #dae6ff; outline-offset: 3px; }
+#project-dialog .dialog-close svg { display: block; }
+.project-art.geopark { display:grid; place-items:center; padding:clamp(20px,4.2vw,54px); background:#263b2b; color:#f1edd7; }
+.geo-exhibit { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); align-items:center; gap:clamp(12px,2.2vw,32px); width:min(100%,760px); text-align:start; }
+.geo-exhibit-copy { display:grid; gap:13px; align-self:center; }
+.geo-exhibit-kicker { color:#d3dbb9; font:700 10px var(--font); letter-spacing:.1em; }
+.geo-exhibit-copy strong { font:500 clamp(30px,4.35vw,78px)/.91 var(--display); letter-spacing:-.075em; }
+.geo-exhibit-sub { color:#d7ddc7; font-size:clamp(12px,1.25vw,17px); line-height:1.35; }
+.geo-exhibit-map { border:1px solid #e0e6be7a; border-radius:15px; background:#e3e8d6; color:#263e2b; box-shadow:0 12px 32px #131f1a66; overflow:hidden; }
+.geo-exhibit-map svg { width:100%; height:auto; display:block; }
+.geo-exhibit-map-head,.geo-exhibit-map-foot { min-height:30px; display:flex; align-items:center; justify-content:space-between; padding:8px 10px; gap:3px 8px; flex-wrap:wrap; }
+.geo-exhibit-map-head { border-bottom:1px solid #80937b6e; font-size:9px; letter-spacing:.06em; font-weight:700; }
+.geo-exhibit-map-foot { border-top:1px solid #80937b6e; font-size:11px; font-weight:650; }
+.geopark .art-caption { color:#f1f0dc; }
+@media (max-width:450px) {
+  .geo-exhibit { grid-template-columns:1fr; max-width:254px; gap:15px; }
+  .geo-exhibit-copy { gap:7px; }
+  .geo-exhibit-copy strong { font-size:36px; }
+  .geo-exhibit-copy br { display:none; }
+  .geo-exhibit-copy br::after { content:" "; }
+  .project-pair .project-art.geopark { height:auto; min-height:380px; padding:28px 22px 55px; }
+}
 .case-link.case-primary { display:inline-flex; align-items:center; justify-content:center; text-decoration:none; }
