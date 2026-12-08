@@ -46,3 +46,14 @@ function closeDialog() { dialog.close(); }
 dialog.querySelector('.dialog-close').addEventListener('click', closeDialog);
 dialog.addEventListener('click', event => { if (event.target === dialog) { const bounds = dialog.getBoundingClientRect(); if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) closeDialog(); } });
 dialog.addEventListener('close', () => { document.body.style.overflow = ''; lastProjectButton?.focus({ preventScroll: true }); });
+
+const cover = document.querySelector('.atlas-cover');
+const atlas = cover.querySelector('.atlas-plane');
+cover.addEventListener('pointermove', event => {
+  if (event.pointerType !== 'mouse') return;
+  const bounds = atlas.getBoundingClientRect();
+  atlas.style.setProperty('--spot-x', `${event.clientX - bounds.left}px`);
+  atlas.style.setProperty('--spot-y', `${event.clientY - bounds.top}px`);
+  cover.classList.add('spot-active');
+}, { passive: true });
+cover.addEventListener('pointerleave', () => cover.classList.remove('spot-active'));
