@@ -7,72 +7,21 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
   }), { threshold: .08 });
   revealElements.forEach(element => observer.observe(element));
 }
-const stage = document.querySelector('.visual-stage');
-const stageInner = document.querySelector('.stage-inner');
-const zoomScene = document.querySelector('.zoom-scene');
-const stageWord = document.querySelector('.stage-word');
-const layerPanel = document.querySelector('.layer-panel');
-const sceneTrack = document.querySelector('.scene-track i');
-const sceneChapter = document.querySelector('.scene-chapter');
-const projectArts = [...document.querySelectorAll('.project-art')];
-
-const heroMiddle = document.querySelector('.hero-line:nth-child(2)');
-const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
-const smooth = value => value * value * (3 - 2 * value);
 const progress = document.querySelector('.scroll-progress');
-const visibleArt = new Set(projectArts);
-
-if ('IntersectionObserver' in window) {
-  visibleArt.clear();
-  const artObserver = new IntersectionObserver(entries => entries.forEach(({target,isIntersecting}) => { if(isIntersecting) visibleArt.add(target); else visibleArt.delete(target); }), {rootMargin:'120px'});
-  projectArts.forEach(art => artObserver.observe(art));
-
-}
 let scheduled = false;
-function updateScroll() {
-  const max = document.documentElement.scrollHeight - innerHeight;
-  // Gather geometry before any style writes to avoid forced reflow.
-  const stageBounds = !reducedMotion.matches ? stage.getBoundingClientRect() : null;
-  const stageHeight = stage.offsetHeight;
-  const artBounds = [...visibleArt].map(art => [art,art.getBoundingClientRect()]);
-
-  progress.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-  if (!reducedMotion.matches) {
-    const rect = stageBounds;
-    if (rect.bottom > 0 && rect.top < innerHeight) {
-      const position = clamp(-rect.top / (stageHeight - innerHeight));
-      const zoom = smooth(clamp(position / .58));
-      const peel = smooth(clamp((position - .58) / .42));
-      const mobile = innerWidth <= 700;
-      const scale = mobile ? .4 + zoom * .35 - peel * .26 : .48 + zoom * .61 - peel * .52;
-      const x = mobile ? -peel * 12 : -peel * innerWidth * .25;
-      const y = mobile ? -peel * innerHeight * .23 : peel * 30;
-      zoomScene.style.transform = `translate3d(${x}px,${y}px,0) rotate(${-9 + zoom * 9 - peel * 8}deg) scale(${scale})`;
-      stageWord.style.transform = `translateY(${-20 - position * 110}px) scale(${1 + position * .5})`;
-      stageWord.style.opacity = String(.25 * (1 - zoom));
-      layerPanel.style.opacity = String(peel);
-      layerPanel.style.transform = mobile ? `translateY(${(1 - peel) * 50}px)` : `translateY(${-40 + (1 - peel) * 35}%)`;
-      sceneTrack.style.transform = `scaleX(${position})`;
-      sceneChapter.textContent = position < .58 ? 'THE FIRST IMPRESSION' : 'THE ENGINEERING UNDERNEATH';
-    }
-    artBounds.forEach(([art,bounds]) => {
-      if (bounds.bottom > 0 && bounds.top < innerHeight) {
-        const position = clamp((innerHeight - bounds.top) / (innerHeight + bounds.height));
-        art.style.setProperty('--art-scale', String(.88 + Math.sin(position * Math.PI) * .15));
-        art.style.setProperty('--art-y', `${(position - .5) * -55}px`);
-      }
-    });
-
-    if (scrollY < innerHeight * 1.5) heroMiddle.style.translate = `${Math.min(scrollY * .055, 60)}px 0`;
-  } else {
-    zoomScene.style.transform = ''; layerPanel.style.transform = ''; layerPanel.style.opacity = '';
-    projectArts.forEach(art => { art.style.removeProperty('--art-scale'); art.style.removeProperty('--art-y'); });
-    heroMiddle.style.translate = '';
-  }
+function updateProgress() {
+  const distance = document.documentElement.scrollHeight - innerHeight;
+  progress.style.transform = `scaleX(${distance > 0 ? scrollY / distance : 0})`;
   scheduled = false;
 }
-addEventListener('scroll', () => { if (!scheduled) { scheduled = true; requestAnimationFrame(updateScroll); } }, { passive: true });
-addEventListener('resize', updateScroll); reducedMotion.addEventListener('change', updateScroll); updateScroll();
+addEventListener('scroll', () => {
+  if (!scheduled) {
+    scheduled = true;
+    requestAnimationFrame(updateProgress);
+  }
+}, { passive: true });
+addEventListener('resize', updateProgress);
+updateProgress();
 document.querySelector('#year').textContent = new Date().getFullYear();
 const menu = document.querySelector('.menu-toggle');
 const mobileNav = document.querySelector('#mobile-nav');
@@ -80,7 +29,7 @@ menu.addEventListener('click', () => { const expanded = menu.getAttribute('aria-
 mobileNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { mobileNav.hidden = true; menu.setAttribute('aria-expanded', 'false'); menu.textContent = 'Menu'; }));
 const projects = {
   dari: {category:'COLLABORATIVE PROJECT · HEDERA TESTNET',title:'DariFi',intro:'A testnet platform exploring real-estate tokenization.',scope:['Contract architecture','Access control','Hedera Token Service integration'],stack:'Solidity · Hedera · Next.js',note:'Architecture illustration, not a production financial service.'},
-  rise: { category: 'FULL-STACK PROJECT · DIGITAL COMMERCE', title: 'RiseHub HQ', intro: 'A digital-product storefront that connects a React interface with a self-hosted PocketBase backend. Built to serve shoppers in English, French and Arabic, with a dedicated admin experience behind the scenes.', scope: ['Product discovery, category filtering and search', 'Multilingual content with Arabic right-to-left support', 'Admin tools for products, messages and newsletter subscribers', 'Backend collection access rules and rate-limit configuration'], stack: 'React · Vite · Tailwind CSS · PocketBase · Framer Motion · react-i18next', note: 'The preview reconstructs the current editorial storefront using verified homepage text and design tokens. Planner artwork is illustrative, not a screenshot. Open the website to explore the original project.', live: 'https://risehubhq.store' },
+  rise: { category: 'FULL-STACK PROJECT · DIGITAL COMMERCE', title: 'RiseHub HQ', intro: 'A digital-product storefront that connects a React interface with a self-hosted PocketBase backend. Built to serve shoppers in English, French and Arabic, with a dedicated admin experience behind the scenes.', scope: ['Product discovery, category filtering and search', 'Multilingual content with Arabic right-to-left support', 'Admin tools for products, messages and newsletter subscribers', 'Backend collection access rules and rate-limit configuration'], stack: 'React · Vite · Tailwind CSS · PocketBase · Framer Motion · react-i18next', note: 'Homepage captured from the live storefront in December 2026. Open the website to browse the collection.', live: 'https://risehubhq.store' },
   tech: { category: 'DEVELOPMENT PROJECT · E-COMMERCE', title: 'Tech Heaven', intro: 'A full-stack e-commerce project combining a storefront, Stripe payment integration and a content management system.', scope: ['Storefront and product browsing', 'Payment integration with Stripe', 'Content management and database-driven application structure'], stack: 'Laravel · PHP · MySQL · Blade · Stripe', note: 'The portfolio artwork is an interface study. Visit website opens a lightweight storefront demonstration with nine products, image galleries, search, saved items, discounts, checkout and a local sample-order timeline. It does not run the Laravel backend or process real payments. The original project uses a full-stack backend.', live: 'tech-heaven.html' },
   geo: { live: 'prototypes/geopark.html', prototype: true, category: 'DEVELOPMENT PROJECT · MOBILE', title: 'Geopark Buddy', intro: 'A cross-platform mobile application developed for the M’Goun Geopark Museum, a government establishment, to help visitors explore through interactive maps and guided content.', scope: ['Cross-platform mobile interface', 'Interactive cartography and place discovery', 'Visitor information and guided exploration'], stack: 'Flutter · Dart · Android Studio', note: 'Developed for the M’Goun Geopark Museum, a government establishment. The source code is not publicly accessible because it was developed for the institution. This portfolio image is an interface study, not a production screenshot. Open the independent browser prototype to explore a schematic museum map, saved stops, a visit planner and a discovery challenge. Its exhibit names and timings are illustrative; it is not the museum’s official application.' },
   cms: { live: 'prototypes/cms.html', prototype: true, category: 'DEVELOPMENT PROJECT · CONTENT PLATFORM', title: 'Custom CMS', intro: 'A custom content management project built around role-based access, granular permissions and publishing workflows.', scope: ['Role and permission management', 'Content administration', 'Workflow-oriented application structure'], stack: 'PHP · Laravel · MySQL', note: 'The Forma dashboard is an illustrative interface study, with example data. It represents the kind of experience the CMS can support, rather than a verified production screenshot. Open the working Forma prototype to create articles, submit reviews, upload cover images, publish, restore versions and browse the reader view. Roles are simulated and data stays in this browser.' },
@@ -97,39 +46,3 @@ function closeDialog() { dialog.close(); }
 dialog.querySelector('.dialog-close').addEventListener('click', closeDialog);
 dialog.addEventListener('click', event => { if (event.target === dialog) { const bounds = dialog.getBoundingClientRect(); if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) closeDialog(); } });
 dialog.addEventListener('close', () => { document.body.style.overflow = ''; lastProjectButton?.focus({ preventScroll: true }); });
-
-// A stable, accessible heading with a visual typewriter layer.
-const typingLine = document.querySelector('.hero-line:nth-child(2)');
-typingLine.classList.add('typing-line');
-typingLine.innerHTML = '<span class="sr-only">Remarkable</span><span class="type-word" aria-hidden="true">Remarkable</span><span class="type-caret" aria-hidden="true"></span><span class="type-spark" aria-hidden="true">✧</span>';
-const typeWord = typingLine.querySelector('.type-word');
-const words = ['Remarkable', 'Intuitive', 'Distinctive', 'Secure', 'Captivating'];
-let heroTypingVisible = true;
-let wordIndex = 0, character = words[0].length, deleting = true, typingTimer;
-function typeNext() {
-  if (reducedMotion.matches || document.hidden || !heroTypingVisible) return;
-  const word = words[wordIndex];
-  if (deleting) {
-    character--; typeWord.textContent = word.slice(0, Math.max(0, character));
-    typingLine.classList.add('is-typing');
-    if (character <= 0) { deleting = false; wordIndex = (wordIndex + 1) % words.length; typingTimer = setTimeout(typeNext, 250); return; }
-    typingTimer = setTimeout(typeNext, 52);
-  } else {
-    character++; typeWord.textContent = words[wordIndex].slice(0, character);
-    if (character >= words[wordIndex].length) {
-      deleting = true; typingLine.classList.remove('is-typing'); typingTimer = setTimeout(typeNext, 1300); return;
-    }
-    typingTimer = setTimeout(typeNext, 100);
-  }
-}
-function restartTyping() {
-  clearTimeout(typingTimer);
-  if (reducedMotion.matches) { typeWord.textContent = 'Remarkable'; typingLine.classList.remove('is-typing'); return; }
-  wordIndex = 0; character = words[0].length; deleting = true; typeWord.textContent = words[0];
-  if (!document.hidden && heroTypingVisible) typingTimer = setTimeout(typeNext, 1300);
-}
-reducedMotion.addEventListener('change', restartTyping);
-document.addEventListener('visibilitychange', restartTyping);
-restartTyping();
-
-if ('IntersectionObserver' in window) new IntersectionObserver(entries => { heroTypingVisible = entries[0].isIntersecting; if (heroTypingVisible) restartTyping(); else clearTimeout(typingTimer); }).observe(document.querySelector('.hero'));
