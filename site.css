@@ -208,3 +208,33 @@ body > .nav {
   .cover-summary { margin: 8px 0; max-width: 62ch; }
   .cover-link { margin-top: 4px; padding-block: 8px; }
 }
+
+/* Keep the archive aligned to the viewport, including on ultrawide displays. */
+:root { --archive-gutter: clamp(16px, 2.25vw, 48px); }
+body > .nav { max-width: none; }
+.section-pad, footer { padding-inline: var(--archive-gutter); }
+.demo-strip { width: auto; margin-inline: var(--archive-gutter); }
+.cover-copy {
+  max-width: none;
+  padding-inline: max(var(--archive-gutter), 5vw);
+}
+.atlas-plane { width: max(104%, 210svh); top: 50%; }
+@media (min-width: 1500px) {
+  .work {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--archive-gutter);
+    align-items: start;
+  }
+  .work > :is(.section-heading, .project-pair, .work-note) { grid-column: 1 / -1; }
+  .work > .project-pair { gap: var(--archive-gutter); }
+  .work .project-art { height: clamp(440px, 26vw, 720px); }
+  .work .rise-art { padding: 20px; }
+  .work .storefront-shot { width: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+  .work .rise-art { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  .atlas-image::after {
+    background: linear-gradient(0deg, #080d18ec, #080d18a8 34%, transparent 68%);
+  }
+}
