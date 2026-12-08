@@ -347,3 +347,5 @@ body > .nav { max-width: none; }
   :is(.work,.lab-section,.arcade) > .section-heading { flex-direction:column; align-items:flex-start; gap:12px; }
   :is(.work,.lab-section,.arcade) > .section-heading > p { margin:0; max-width:37ch; }
 }
+
+.case-link.case-primary { display:inline-flex; align-items:center; justify-content:center; text-decoration:none; }

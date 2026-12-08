@@ -1,0 +1,6 @@
+DariFi portfolio edition
+
+Source project: https://github.com/chiragedev/Project-DariFi
+Based on the original collaborative DariFi frontend, source revision da0585a.
+This demo uses sample data and makes no wallet or transaction calls.
+Hedera explorer links are read-only and point to testnet.
