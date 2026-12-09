@@ -4,3 +4,14 @@
 .puzzle-level select { min-height:44px; padding:7px 9px; font:inherit; color:#eef3ff; background:#202b3d; border:1px solid #687b9a; border-radius:8px; }
 .puzzle-level select:focus-visible { outline:2px solid #dbe7ff; outline-offset:3px; }
 #puzzle-undo:disabled { opacity:.5; cursor:not-allowed; }
+
+/* Scale the playable board without changing game coordinates or controls. */
+@media (min-width: 1050px) {
+  .arcade-shell { grid-template-columns: clamp(225px, 18vw, 360px) minmax(0, 1fr); }
+  .puzzle-board {
+    width: min(100%, clamp(360px, 54vh, 660px));
+    gap: clamp(9px, 1vw, 20px);
+    padding: clamp(9px, 1vw, 20px);
+  }
+  .puzzle-tile { font-size: clamp(38px, 5vh, 70px); }
+}

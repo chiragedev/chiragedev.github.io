@@ -1,2 +1,21 @@
 body{max-width:520px;margin:auto;box-shadow:0 0 100px #0006}.web-embed .app-bar,.web-embed .tabs{display:none!important}.web-embed{max-width:none}.web-embed .game-footer{padding-bottom:15px}.web-embed #feed-screen{min-height:0}html{background:#0d1020}
 .peek-heading{font:inherit;font-weight:700;font-size:1.5rem;margin:.4em 0}
+
+@media (min-width: 760px) {
+  body:not(.web-embed) { max-width: none; }
+  body:not(.web-embed) .app-bar,
+  body:not(.web-embed) .tabs { padding-inline: clamp(24px, 4vw, 80px); }
+}
+
+@media (min-width: 900px) {
+  body:not(.web-embed) #hub { padding: 22px clamp(24px, 4vw, 80px); }
+  body:not(.web-embed) .cover-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+    gap: clamp(14px, 1.8vw, 32px);
+  }
+  body:not(.web-embed) .hub-story { min-height: clamp(240px, 34vh, 440px); padding: 32px; }
+  body:not(.web-embed) .hub-story h3 { font-size: clamp(32px, 5vw, 96px); }
+  body:not(.web-embed) .game-stage {
+    background: radial-gradient(ellipse at center, transparent 10%, #080b197a 92%), var(--game-surface);
+  }
+}

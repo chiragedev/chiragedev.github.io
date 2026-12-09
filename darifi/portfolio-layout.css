@@ -1,0 +1,14 @@
+/* Keep the exported marketplace readable on large portfolio displays. */
+@media (min-width: 1200px) {
+  .max-w-6xl.mx-auto,
+  .max-w-5xl.mx-auto {
+    max-width: none;
+    padding-inline: clamp(32px, 3.5vw, 88px);
+  }
+}
+
+@media (min-width: 1000px) {
+  main section:first-child h1 { font-size: clamp(3rem, 6.2vw, 9rem); line-height: .95; }
+  .relative.z-10.max-w-6xl.mx-auto { padding-block: clamp(5rem, 10vh, 10rem); }
+  .relative.z-10.max-w-4xl.mx-auto { width: min(92%, 1280px); max-width: none; }
+}
