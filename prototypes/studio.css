@@ -1,0 +1,113 @@
+/* Full-width workspaces with shared controls and project-specific treatments. */
+:is(.orbit, .cms, .geo) {
+  --gutter: clamp(16px, 2.6vw, 64px);
+  --panel-gap: clamp(12px, 1.6vw, 32px);
+}
+:is(.orbit, .cms, .geo) .shell {
+  width: 100%;
+  max-width: none;
+  padding: clamp(14px, 2vw, 36px) var(--gutter) 56px;
+}
+:is(.orbit, .cms, .geo) :is(.topbar, .notice) { padding-inline: var(--gutter); }
+:is(.orbit, .cms) .title-row {
+  position: relative;
+  isolation: isolate;
+  align-items: end;
+  padding: clamp(22px, 3vw, 68px);
+  border-radius: 12px;
+}
+:is(.orbit, .cms) .title-row > div:first-child { min-width: 0; }
+:is(.orbit, .cms) .title-row h1 {
+  margin: 0;
+  font-size: clamp(38px, 6.4vw, 136px);
+  line-height: .93;
+  letter-spacing: -.075em;
+  overflow-wrap: anywhere;
+}
+:is(.orbit, .cms) .stats { gap: var(--panel-gap); }
+:is(.orbit, .cms) .stat strong {
+  font-size: clamp(28px, 3.25vw, 60px);
+  line-height: 1;
+}
+:is(.orbit, .cms) :is(.panel, .stat) { border-radius: 10px; }
+:is(.orbit, .cms, .geo) .split { gap: var(--panel-gap); }
+
+.orbit {
+  --accent: #354bc5;
+  --soft: #dde5ff;
+  --line: #cbd3e8;
+  --muted: #485672;
+  background: #edf1fb;
+}
+.orbit .title-row {
+  color: #f3f7ff;
+  background: repeating-linear-gradient(90deg, transparent 0 71px, #bed1ff24 72px 73px),
+    linear-gradient(115deg, #16254c 30%, #364fc5);
+}
+.orbit .title-row .eyebrow { color: #dae4ff; }
+.orbit .title-row .primary { background: #e5edff; color: #172a62; }
+.orbit .board { gap: var(--panel-gap); }
+.orbit .column {
+  min-width: 0;
+  padding: clamp(12px, 1.5vw, 26px);
+  background: #e1e7f5;
+  border-top: 5px solid #596b9b;
+  border-radius: 9px;
+}
+.orbit .column[data-column="In progress"] { background: #eee8ff; border-top-color: #7857c2; }
+.orbit .column[data-column="Done"] { background: #e0efe9; border-top-color: #25795c; }
+.orbit .column.drag-over { background: var(--soft); }
+.orbit .column-head { font-size: clamp(16px, 1.35vw, 25px); }
+.orbit .task-card { border-radius: 8px; }
+.orbit .task-card h3 { font-size: clamp(16px, 1.2vw, 22px); overflow-wrap: anywhere; }
+.orbit .card-bottom { flex-wrap: wrap; }
+
+.cms {
+  --accent: #a52e22;
+  --soft: #f8e0d9;
+  --line: #ded3c6;
+  --muted: #625853;
+  --surface: #fffaf1;
+  background: #f7f0e5;
+  color: #271f1b;
+}
+.cms .title-row { background: #a52e22; color: #fff6e9; border-radius: 2px; }
+.cms .title-row .eyebrow { color: #fff5e8; }
+.cms .title-row h1 { font: 500 clamp(42px, 7vw, 142px)/.9 Georgia, serif; letter-spacing: -.06em; }
+.cms .title-row .primary { background: #fff5e6; color: #85251d; }
+.cms .tabs { border-block: 1px solid var(--line); padding: 10px 0; margin-bottom: 12px; }
+.cms .tabs button[aria-current="page"] { background: #a52e22; color: white; }
+.cms .stat { background: #fffaf1; border-top: 3px solid #a52e22; }
+.cms :is(.panel h2, .intro-card h2) { font-family: Georgia, serif; letter-spacing: -.035em; }
+.cms .intro-card { background: #352522; }
+.cms .list-row { border-radius: 4px; }
+
+.geo .geo-header {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  background: #102f25;
+  border-radius: 10px;
+}
+.geo .geo-header-copy { padding: clamp(20px, 3.4vw, 74px); }
+.geo .geo-header h1 { font-size: clamp(38px, 6.5vw, 126px); line-height: .89; }
+.geo .geo-header-image {
+  background-position: center;
+  min-height: clamp(130px, 25vh, 380px);
+}
+.geo .tabs button[aria-current="page"] { background: #214b3d; color: #fff; }
+.geo .map-panel { border-radius: 10px; }
+.geo .geo-map-toolbar { padding: clamp(14px, 1.6vw, 26px); }
+.geo .map-stop.selected .geo-room { fill: #c2e2b3; }
+.geo .place-card .story-cover { height: clamp(160px, 22vw, 410px); max-height: none; }
+
+@media (min-width: 1000px) {
+  .orbit .column { min-height: clamp(340px, 54vh, 720px); }
+  .cms .split { grid-template-columns: minmax(0, 1.7fr) minmax(310px, 1fr); }
+  .cms .place-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); }
+  .geo .geo-map-layout { grid-template-columns: minmax(0, 1.9fr) minmax(300px, 1fr); }
+  .geo .museum-map { aspect-ratio: auto; height: clamp(390px, 54vh, 760px); }
+}
+@media (max-width: 760px) {
+  .geo .geo-header { grid-template-columns: minmax(0, 1fr); }
+  .geo .geo-header-image { min-height: 125px; }
+  .orbit .title-row .actions { justify-content: start; }
+}
