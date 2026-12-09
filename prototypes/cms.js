@@ -1,7 +1,7 @@
 'use strict';
 (()=>{
  const {esc,id,date,toast,storage,dialog,confirmAction,shell,tools,validText}=Demo;
- shell({brand:'forma',mark:'▦',theme:'cms',notice:'A working content-management prototype. Author / editor roles are simulated workflows, not authentication or server-enforced access control.'});
+ shell({brand:'forma',mark:'▦',theme:'cms',notice:'We do not have permission to share the original client site or its data. This demo uses sample content. Author and editor roles are simulated.'});
  const states=['Draft','In review','Published'];const categories=['Journal','Product','Company'];
  const sample=(title,body,status,author,category)=>({id:id(),title,body,status,author,category,updated:Date.now(),deleted:false,versions:[]});
  const seed=()=>({version:1,posts:[sample('A little more clarity','Good content starts with a clear idea.\n\nThis sample article is yours to edit. Change the headline, rewrite the story, and move it through review to publication.','Draft','Alex','Journal'),sample('Designing for the details','The smallest moments often make an interface feel considered.\n\nUse Preview to see the published reading experience before you make it live.','In review','Jamie','Product'),sample('A space for better work','Welcome to the studio journal.\n\nCreate, review, publish, and refine. Your published stories appear in the Live site tab of this prototype.','Published','Alex','Company')],activity:[{at:Date.now(),message:'Workspace created with three sample articles.'}]});
