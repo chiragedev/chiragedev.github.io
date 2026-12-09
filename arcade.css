@@ -15,3 +15,46 @@
   }
   .puzzle-tile { font-size: clamp(38px, 5vh, 70px); }
 }
+
+.puzzle-record {
+  color: #b9e6c6;
+  font: 650 .9rem var(--display);
+  margin: 20px 0 6px;
+}
+#puzzle-panel .arcade-button[aria-pressed=true] {
+  color: #10241e;
+  background: #b9e6c6;
+  border-color: #b9e6c6;
+}
+#puzzle-panel {
+  background: radial-gradient(ellipse at 64% 38%, #25395a 0%, #161e32 47%, #10121a 80%);
+}
+#puzzle-panel .puzzle-board {
+  box-shadow: 0 22px 60px #050912a8;
+}
+#puzzle-panel .puzzle-tile:focus-visible {
+  outline: 2px solid #efffff;
+  outline-offset: -4px;
+}
+@media (min-width: 1200px) {
+  #puzzle-panel:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(240px, .8fr) minmax(0, 1.2fr);
+    grid-template-areas:
+      "header board"
+      "controls board"
+      "record board"
+      "status board"
+      "credit board";
+    gap: 4px clamp(18px, 3vw, 68px);
+    align-content: center;
+    min-height: 575px;
+  }
+  #puzzle-panel .game-top { grid-area: header; align-items: start; flex-direction: column; }
+  #puzzle-panel .game-top h3 { font-size: clamp(34px, 4vw, 80px); line-height: 1; }
+  #puzzle-panel .puzzle-board { grid-area: board; align-self: center; margin: 0 auto; }
+  #puzzle-panel .game-controls { grid-area: controls; justify-content: start; }
+  #puzzle-panel .puzzle-record { grid-area: record; }
+  #puzzle-panel .game-status { grid-area: status; }
+  #puzzle-panel .game-credit { grid-area: credit; text-align: start; }
+}

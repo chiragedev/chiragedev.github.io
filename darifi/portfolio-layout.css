@@ -12,3 +12,24 @@
   .relative.z-10.max-w-6xl.mx-auto { padding-block: clamp(5rem, 10vh, 10rem); }
   .relative.z-10.max-w-4xl.mx-auto { width: min(92%, 1280px); max-width: none; }
 }
+
+.darifi-workbench-link {
+  display: inline-flex;
+  position: fixed;
+  z-index: 30;
+  right: clamp(12px, 2vw, 30px);
+  bottom: clamp(12px, 2vw, 30px);
+  padding: 11px 14px;
+  border: 1px solid #294027;
+  border-radius: 7px;
+  color: #14200e;
+  background: #d4ff91;
+  font-size: .88rem;
+  font-weight: 750;
+  text-decoration: none;
+  box-shadow: 0 5px 20px #06100c55;
+}
+.darifi-workbench-link:focus-visible {
+  outline: 3px solid #53a74f;
+  outline-offset: 3px;
+}

@@ -403,6 +403,7 @@ function start(options = {}) {
   updateHUD(round);
   draw(round);
   round.start(performance.now());
+  rememberGame(game.id);
   warmNearbyPreviews();
   if (nativeForeground && !document.hidden) frame = requestAnimationFrame(tick);
   else pauseRound();
@@ -1046,6 +1047,19 @@ function gameCover(game, i, queue, featured) {
 const savedGamesKey = 'arcade-swipe.discover.saved.v1';
 const discoverState = { search: '', category: 'All', order: 'featured', savedOnly: false };
 let savedGames = new Set();
+const recentGamesKey = 'arcade-swipe.discover.recent.v1';
+let recentGames = [];
+try {
+  const stored = JSON.parse(localStorage.getItem(recentGamesKey) || '[]');
+  if (Array.isArray(stored)) recentGames = stored.filter(id => typeof id === 'string').slice(0, 13);
+} catch { /* Storage is optional. */ }
+
+function rememberGame(id) {
+  if (document.body.classList.contains('web-embed')) return;
+  recentGames = [id, ...recentGames.filter(previous => previous !== id)].slice(0, 13);
+  try { localStorage.setItem(recentGamesKey, JSON.stringify(recentGames)); }
+  catch { /* The recent list still works for this session. */ }
+}
 try {
   const stored = JSON.parse(localStorage.getItem(savedGamesKey) || '[]');
   if (Array.isArray(stored)) savedGames = new Set(stored.filter(id => typeof id === 'string'));
@@ -1069,6 +1083,17 @@ function openDiscover() {
   search.placeholder = 'Search by title or genre';
   search.value = discoverState.search;
   search.setAttribute('aria-label', 'Search games');
+  const actions = textBlock('div', '', 'discover-actions');
+  const lastPlayed = recentGames.map(id => games.findIndex(game => game.id === id)).find(i => i >= 0);
+  if (lastPlayed !== undefined) {
+    actions.append(actionButton('Back to ' + games[lastPlayed].title, () => navigate(lastPlayed), 'button primary'));
+  }
+  const surprise = actionButton('Surprise me', () => {
+    const choice = shownGames[Math.floor(Math.random() * shownGames.length)];
+    if (choice) navigate(choice.i);
+  }, 'button secondary');
+  actions.append(surprise);
+  let shownGames = [];
   const tools = textBlock('div', '', 'discover-tools');
   const filters = textBlock('div', '', 'filters');
   filters.setAttribute('role', 'group');
@@ -1089,7 +1114,7 @@ function openDiscover() {
   }, 'discover-saved');
   const orderLabel = textBlock('label', 'Sort ', 'discover-sort');
   const order = document.createElement('select');
-  for (const [key, label] of [['featured', 'Featured'], ['title', 'Title A–Z']]) order.append(new Option(label, key));
+  for (const [key, label] of [['featured', 'Featured'], ['title', 'Title A–Z'], ['recent', 'Recently played']]) order.append(new Option(label, key));
   order.value = discoverState.order;
   order.addEventListener('change', () => { discoverState.order = order.value; update(); });
   orderLabel.append(order);
@@ -1104,6 +1129,12 @@ function openDiscover() {
       [game.title, game.genre, game.keywords].join(' ').toLowerCase().includes(query)
     );
     if (discoverState.order === 'title') matches.sort((a, b) => a.game.title.localeCompare(b.game.title));
+    if (discoverState.order === 'recent') {
+      const positions = new Map(recentGames.map((id, i) => [id, i]));
+      matches.sort((a, b) => (positions.get(a.game.id) ?? Infinity) - (positions.get(b.game.id) ?? Infinity));
+    }
+    shownGames = matches;
+    surprise.disabled = matches.length === 0;
     savedToggle.setAttribute('aria-pressed', String(discoverState.savedOnly));
     status.textContent = matches.length === 1 ? '1 game' : matches.length + ' games';
     const cards = matches.map(({ game, i }) => {
@@ -1158,7 +1189,7 @@ function openDiscover() {
     filters.append(button);
   }
   search.addEventListener('input', () => { discoverState.search = search.value; update(); });
-  openHub('browse', 'Discover', games.length + ' games available offline', [search, tools, filters, status, results]);
+  openHub('browse', 'Discover', games.length + ' games available offline', [actions, search, tools, filters, status, results]);
   update();
 }
 

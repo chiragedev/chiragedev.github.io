@@ -3,6 +3,14 @@
 const byId = id => document.getElementById(id);
 const key = 'archive.soc-desk.v1';
 const dispositions = ['New', 'In review', 'Confirmed', 'Benign'];
+const checks = ['signal', 'context', 'decision'];
+const checkLabels = {
+  signal: 'Review the event and detection rule',
+  context: 'Compare supporting endpoint activity',
+  decision: 'Record the evidence behind the disposition'
+};
+const incidentHost = 'WIN-IR-08';
+const incidentSequence = ['auth', 'normal', 'group', 'service'];
 const priorities = { High: 3, Medium: 2, Low: 1 };
 const entries = {
   auth: {
@@ -61,7 +69,14 @@ function load() {
         data.records.every(r => r && Object.hasOwn(entries, r.kind) &&
           Number.isSafeInteger(r.id) && r.id > 0 && r.id < data.next &&
           typeof r.time === 'string' && /^\d{2}:\d{2}$/.test(r.time) &&
-          dispositions.includes(r.status) && typeof r.note === 'string' && r.note.length <= 500) &&
+          dispositions.includes(r.status) && typeof r.note === 'string' && r.note.length <= 500 &&
+          (r.incident === undefined || (Number.isSafeInteger(r.incident) && r.incident > 0 && r.incident <= r.id)) &&
+          (r.checks === undefined || (Array.isArray(r.checks) && r.checks.length <= checks.length &&
+            r.checks.every(item => checks.includes(item)))) &&
+          (r.history === undefined || (Array.isArray(r.history) && r.history.length <= 30 &&
+            r.history.every(change => change && dispositions.includes(change.from) && dispositions.includes(change.to) &&
+              typeof change.note === 'string' && change.note.length <= 500 &&
+              typeof change.time === 'string' && /^\d{2}:\d{2}$/.test(change.time))))) &&
         new Set(data.records.map(r => r.id)).size === data.records.length) return data;
   } catch { /* An unavailable storage layer does not prevent demo use. */ }
   return makeSample();
@@ -91,7 +106,25 @@ function node(tag, value, className) {
   return item;
 }
 function caseId(id) { return 'SOC-' + String(id).padStart(3, '0'); }
-function signal(r) { return entries[r.kind]; }
+function signal(r) {
+  return r.incident === undefined ? entries[r.kind] : { ...entries[r.kind], host: incidentHost };
+}
+function readChecks() {
+  return [...document.querySelectorAll('.checks input:checked')].map(input => input.value);
+}
+function relatedRecords(record) {
+  const host = signal(record).host;
+  return data.records.filter(r => r.id !== record.id && signal(r).host === host &&
+    (record.incident === undefined || r.incident === record.incident)).sort((a, b) => a.id - b.id);
+}
+function selectAlert(id) {
+  if (selected === id) { byId('detail-title').focus(); return; }
+  if (!discardDraft()) return;
+  selected = id;
+  renderQueue();
+  renderDetail();
+  byId('detail-title').focus();
+}
 function listAlerts() { return data.records.filter(r => signal(r).rule); }
 function matches(r) {
   const a = signal(r);
@@ -174,6 +207,30 @@ function renderDetail() {
     synthetic: true, alert_id: caseId(r.id), time_utc: r.time, endpoint: a.host, provider: a.source,
     event_id: a.event, observation: a.observed, rule_id: a.rule, severity: a.severity
   }, null, 2);
+  const related = byId('related-events');
+  related.replaceChildren();
+  for (const event of relatedRecords(r)) {
+    const item = node('li');
+    const evidence = signal(event);
+    item.append(node('small', event.time + ' UTC · ' + evidence.source));
+    if (evidence.rule) {
+      const button = node('button', evidence.title + ' · ' + caseId(event.id));
+      button.type = 'button';
+      button.addEventListener('click', () => selectAlert(event.id));
+      item.append(button);
+    } else {
+      item.append(node('strong', evidence.title));
+    }
+    related.append(item);
+  }
+  if (!related.children.length) related.append(node('li', 'No other activity on this endpoint.', 'empty'));
+  const history = r.history ?? [];
+  timeline(byId('history'), history.toReversed().map(change =>
+    [change.time, change.from === change.to ? change.to + ' · evidence updated' : change.from + ' → ' + change.to, change.note]));
+  if (!history.length) byId('history').append(node('li', 'No analyst edits recorded yet.', 'empty'));
+  document.querySelectorAll('.checks input').forEach(input => {
+    input.checked = (r.checks ?? []).includes(input.value);
+  });
   byId('decision').value = r.status;
   byId('note').value = r.note;
 }
@@ -188,67 +245,118 @@ function render() { renderMetrics(); renderQueue(); renderDetail(); renderTeleme
 byId('alerts').addEventListener('click', event => {
   const button = event.target.closest('button[data-alert]');
   if (!button) return;
-  const id = Number(button.dataset.alert);
-  if (selected === id) { byId('detail-title').focus(); return; }
-  if (!discardDraft()) return;
-  selected = id;
-  byId('alerts').querySelectorAll('button[data-alert]').forEach(el =>
-    el.setAttribute('aria-pressed', String(Number(el.dataset.alert) === selected)));
-  renderDetail();
-  byId('detail-title').focus();
+  selectAlert(Number(button.dataset.alert));
 });
 function discardDraft() {
   const r = data.records.find(record => record.id === selected);
-  return !r || (r.note === byId('note').value && r.status === byId('decision').value) ||
+  return !r || (r.note === byId('note').value && r.status === byId('decision').value &&
+    JSON.stringify(r.checks ?? []) === JSON.stringify(readChecks())) ||
     window.confirm('Discard the unsaved triage changes?');
+}
+function clearFilters() {
+  ['search','severity','status-filter'].forEach(id => { byId(id).value = ''; });
+}
+function utcTime(offsetMinutes = 0) {
+  return new Date(Date.now() + offsetMinutes * 60000).toISOString().slice(11, 16);
 }
 
 ['search','severity','status-filter'].forEach(id => byId(id).addEventListener(id === 'search' ? 'input' : 'change', renderQueue));
 byId('order').addEventListener('click', () => { mode = 1 - mode; renderQueue(); });
-byId('run').addEventListener('click', () => {
-  if (data.records.length >= 150) { notify('Workspace limit reached. Export your data or reset to replay again.'); return; }
-  const kind = byId('scenario').value;
-  if (!Object.hasOwn(entries, kind)) return;
-  if (entries[kind].rule && !discardDraft()) return;
-  const record = { id: data.next++, kind, time: new Date().toISOString().slice(11, 16), status: 'New', note: '' };
-  data.records.push(record);
+byId('pivot-host').addEventListener('click', () => {
+  const record = data.records.find(item => item.id === selected);
+  if (!record) return;
+  clearFilters();
+  byId('search').value = signal(record).host;
+  renderQueue();
+  byId('search').focus();
+});
+function replay(kinds, incident = false) {
+  if (data.records.length + kinds.length > 150) { notify('Workspace limit reached. Export your data or reset to replay again.'); return; }
+  const createsAlert = kinds.some(kind => entries[kind].rule);
+  if (createsAlert && !discardDraft()) return;
+  const incidentId = data.next;
+  const records = kinds.map((kind, index) => ({
+    id: data.next++, kind, time: utcTime(index - kinds.length + 1), status: 'New', note: '',
+    ...(incident ? { incident: incidentId } : {})
+  }));
+  data.records.push(...records);
   const saved = persist();
-  if (entries[kind].rule) {
-    selected = record.id;
-    ['search','severity','status-filter'].forEach(id => { byId(id).value = ''; });
+  if (createsAlert) {
+    selected = records.findLast(record => signal(record).rule).id;
+    clearFilters();
+    if (incident) byId('search').value = incidentHost;
     renderDetail();
   }
   renderMetrics(); renderQueue(); renderTelemetry();
-  notify((entries[kind].rule ? caseId(record.id) + ' added to the queue.' : 'Event recorded. No rule matched.') +
-    (saved ? '' : ' Browser storage unavailable; this change is session-only.'));
+  const message = incident ? 'Incident replayed: 3 alerts and 1 supporting event.' :
+    createsAlert ? caseId(selected) + ' added to the queue.' : 'Event recorded. No rule matched.';
+  notify(message + (saved ? '' : ' Browser storage unavailable; this change is session-only.'));
+}
+byId('run').addEventListener('click', () => {
+  const kind = byId('scenario').value;
+  if (Object.hasOwn(entries, kind)) replay([kind]);
 });
+byId('run-incident').addEventListener('click', () => replay(incidentSequence, true));
 byId('save').addEventListener('click', () => {
   const r = data.records.find(record => record.id === selected);
   if (!r || !dispositions.includes(byId('decision').value)) return;
-  r.status = byId('decision').value;
-  r.note = byId('note').value.trim();
+  const nextStatus = byId('decision').value;
+  const nextNote = byId('note').value.trim();
+  const nextChecks = readChecks();
+  if (r.status === nextStatus && r.note === nextNote &&
+      JSON.stringify(r.checks ?? []) === JSON.stringify(nextChecks)) {
+    notify('No triage changes to save.');
+    return;
+  }
+  r.history = [...(r.history ?? []), { from:r.status, to:nextStatus, note:nextNote, time:utcTime() }].slice(-30);
+  r.status = nextStatus;
+  r.note = nextNote;
+  r.checks = nextChecks;
   const saved = persist();
   render();
   notify((saved ? 'Triage saved for ' : 'Triage updated for this session: ') + caseId(r.id) + '.');
 });
 byId('export').addEventListener('click', () => {
   const payload = { synthetic: true, exported_at: new Date().toISOString(), alerts: listAlerts().map(r => ({
-    id: caseId(r.id), data: signal(r), time_utc: r.time, disposition: r.status, analyst_note: r.note
+    id: caseId(r.id), data: signal(r), time_utc: r.time, disposition: r.status, analyst_note: r.note,
+    incident_id: r.incident ?? null, completed_checks: r.checks ?? [], decision_history: r.history ?? []
   })), unmatched_events: data.records.filter(r => !signal(r).rule).map(r => ({
     title: signal(r).title, endpoint: signal(r).host, event_id: signal(r).event, time_utc: r.time
   })) };
-  const object = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type:'application/json' }));
-  const link = node('a'); link.href = object; link.download = 'mini-soc-synthetic-workspace.json';
+  download(JSON.stringify(payload, null, 2), 'application/json', 'mini-soc-synthetic-workspace.json');
+  notify('Workspace export prepared.');
+});
+function download(content, type, filename) {
+  const object = URL.createObjectURL(new Blob([content], { type }));
+  const link = node('a'); link.href = object; link.download = filename;
   document.body.append(link); link.click(); link.remove();
   setTimeout(() => URL.revokeObjectURL(object), 1500);
-  notify('Workspace export prepared.');
+}
+byId('export-case').addEventListener('click', () => {
+  const record = data.records.find(item => item.id === selected);
+  if (!record) return;
+  const a = signal(record);
+  const activity = relatedRecords(record).map(r =>
+    '- ' + r.time + ' UTC · ' + signal(r).title + (signal(r).rule ? ' · ' + caseId(r.id) : ''));
+  const report = [
+    '# ' + caseId(record.id) + ' · ' + a.title, '', 'Synthetic training case',
+    '', '- Endpoint: ' + a.host, '- Severity: ' + a.severity, '- Disposition: ' + record.status,
+    '- Event: ' + a.source + ' ' + a.event, '- Rule: ' + a.rule, '- ATT&CK: ' + (a.mapping ?? 'Unmapped'),
+    '', '## Evidence', '', a.observed, '', a.context, '', '## Related endpoint activity', '',
+    ...(activity.length ? activity : ['No related events in this synthetic workspace.']),
+    '', '## Analyst checklist', '', ...checks.map(item =>
+      '- [' + ((record.checks ?? []).includes(item) ? 'x' : ' ') + '] ' + checkLabels[item]),
+    '', '## Saved analyst note', '', record.note || 'No analyst note yet.', ''
+  ].join('\n');
+  download(report, 'text/markdown;charset=utf-8', caseId(record.id) + '-handoff.md');
+  notify('Handoff prepared from saved triage.');
 });
 const resetDialog = byId('reset-dialog');
 byId('reset').addEventListener('click', () => resetDialog.showModal());
 byId('reset-cancel').addEventListener('click', () => resetDialog.close());
 byId('reset-confirm').addEventListener('click', () => {
   data = makeSample(); selected = data.records.findLast(r => entries[r.kind].rule)?.id ?? null; mode = 0;
-  ['search','severity','status-filter'].forEach(id => { byId(id).value = ''; });
+  clearFilters();
   const saved = persist();
   render(); resetDialog.close(); notify(saved ? 'Sample workspace reset.' : 'Sample workspace reset for this session.');
 });

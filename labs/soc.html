@@ -6,8 +6,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="description" content="A browser-based security operations desk for triaging synthetic Windows endpoint alerts.">
   <title>Mini SOC · Detection Desk</title>
-  <link rel="stylesheet" href="soc-desk.css">
-  <script src="soc-desk.js" defer></script>
+  <link rel="stylesheet" href="soc-desk.css?v=casework">
+  <script src="soc-desk.js?v=casework" defer></script>
 </head>
 <body>
   <a class="skip" href="#desk">Skip to analyst desk</a>
@@ -31,7 +31,7 @@
       <div><dt>Reviewed alerts</dt><dd id="total-reviewed">0</dd><small>Confirmed or closed as benign</small></div>
     </dl>
     <section class="scenario panel" aria-label="Generate synthetic events">
-      <div><h2>Scenario replay</h2><p>Add synthetic evidence to practice reviewing it.</p></div>
+      <div><h2>Scenario replay</h2><p>Replay one event or load a correlated endpoint investigation.</p></div>
       <div class="scenario-actions">
         <label for="scenario"><span class="sr-only">Replay scenario</span>
           <select id="scenario">
@@ -43,7 +43,8 @@
             <option value="normal">Routine process start · no alert</option>
           </select>
         </label>
-        <button id="run" type="button" class="primary">Replay event</button>
+        <button id="run" type="button">Replay event</button>
+        <button id="run-incident" type="button" class="primary">Replay endpoint incident</button>
       </div>
     </section>
     <div class="workspace">
@@ -62,16 +63,33 @@
         <div id="detail-content" hidden>
           <p id="detail-summary"></p>
           <dl id="detail-meta" class="facts"></dl>
+          <div class="case-actions">
+            <button id="pivot-host" type="button">Filter queue to endpoint</button>
+            <button id="export-case" type="button">Download case handoff</button>
+          </div>
           <h3>Evidence timeline</h3>
           <ol id="evidence" class="timeline"></ol>
+          <section class="related" aria-labelledby="related-title">
+            <h3 id="related-title">Endpoint activity</h3>
+            <ul id="related-events" class="related-events"></ul>
+          </section>
           <details><summary>Raw synthetic event</summary><pre id="raw"></pre></details>
           <section class="disposition" aria-labelledby="triage-title">
             <h3 id="triage-title">Triage decision</h3>
+            <fieldset class="checks"><legend>Investigation checklist</legend>
+              <label><input type="checkbox" value="signal"> Review the event and detection rule</label>
+              <label><input type="checkbox" value="context"> Compare supporting endpoint activity</label>
+              <label><input type="checkbox" value="decision"> Record the evidence behind the disposition</label>
+            </fieldset>
             <label for="decision">Disposition</label>
             <select id="decision"><option>New</option><option>In review</option><option>Confirmed</option><option>Benign</option></select>
             <label for="note">Analyst note <small>Optional · saved in this browser</small></label>
             <textarea id="note" maxlength="500" rows="3" placeholder="What supports your decision?"></textarea>
             <button type="button" id="save" class="primary">Save triage</button>
+          </section>
+          <section class="journal" aria-labelledby="journal-title">
+            <h3 id="journal-title">Decision history</h3>
+            <ol id="history" class="timeline"></ol>
           </section>
         </div>
         <p id="detail-empty" class="empty">Select an alert in the analyst queue to inspect its evidence.</p>

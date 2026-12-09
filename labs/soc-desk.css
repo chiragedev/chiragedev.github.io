@@ -100,3 +100,25 @@ dialog::backdrop{background:#050a13b8}dialog p{margin:8px 0 14px}.dialog-actions
   .workspace { grid-template-columns: minmax(0, .92fr) minmax(0, 1.28fr); }
   .metrics { gap: clamp(12px, 1.4vw, 30px); }
 }
+
+.case-actions { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 18px; }
+.case-actions button { font-size:.81rem; }
+.related, .journal { margin-top:18px; border-top:1px solid var(--line); padding-top:14px; }
+.related-events { list-style:none; padding:0; display:grid; gap:7px; margin:8px 0 0; }
+.related-events li:not(.empty) {
+  display:grid; gap:3px; justify-items:start; padding:8px 10px;
+  border-left:2px solid var(--accent); background:var(--sub);
+}
+.related-events button { text-align:left; min-height:34px; padding:3px 8px; }
+.checks { min-width:0; display:grid; gap:7px; border:1px solid var(--line); border-radius:8px; margin:4px 0 8px; }
+.checks legend { color:var(--muted); font-size:.8rem; padding:0 4px; }
+.checks label { display:flex; gap:8px; align-items:center; min-height:30px; color:var(--text); }
+.checks input { min-height:0; width:17px; height:17px; accent-color:var(--accent); flex:none; }
+.journal .timeline { margin-top:8px; }
+.timeline p { overflow-wrap:anywhere; }
+@media (min-width:821px) {
+  .alerts { max-height: max(24rem, 61vh); overflow:auto; scrollbar-color:#47716d var(--sub); padding:2px; }
+}
+@media (max-width:1080px) {
+  .scenario, .scenario-actions { flex-wrap:wrap; }
+}

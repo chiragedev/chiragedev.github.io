@@ -1,0 +1,30 @@
+.forma-review h2 span { color: #8e3124; font: 700 .68em 'Space Grotesk', sans-serif; }
+.forma-review-card {
+  padding: clamp(16px, 2vw, 30px);
+  margin-top: 14px;
+  background: #fff5e8;
+  border: 1px solid #e6d5c5;
+  border-inline-start: 4px solid #a52e22;
+}
+.forma-review-card h3 { font: 500 clamp(24px, 3vw, 48px)/1 Georgia, serif; margin: .35em 0; overflow-wrap: anywhere; }
+.forma-review-card p { overflow-wrap: anywhere; }
+.forma-review-note { padding: 14px 18px; background: #f9e1d5; border-inline-start: 4px solid #a52e22; margin-bottom: 12px; }
+.forma-review-note h3 { margin: 0 0 6px; overflow-wrap: anywhere; }
+.forma-review-note p { margin: 0 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.forma-review-content form { padding: 18px; background: #f7eee3; }
+.forma-review-content .actions { align-items: stretch; }
+.forma-publish {
+  background: #fff7ea;
+  border: 1px solid #dbcbb8;
+  padding: 16px;
+  margin: 18px 0;
+}
+.forma-publish h3 { margin-top: 0; }
+.forma-search-preview { padding: 14px; background: white; border: 1px solid #e6d8cb; overflow-wrap: anywhere; }
+.forma-search-preview strong { color: #194b90; font-size: 19px; }
+.forma-search-preview p { margin: 3px 0; color: #574b43; }
+.cms #editor:has(.forma-review-content) { width: min(1050px, 94vw); }
+.cms .article-preview { overflow-wrap: anywhere; }
+@media (min-width: 860px) {
+  .forma-review-content { display: grid; align-items: start; grid-template-columns: minmax(0, 1fr) minmax(250px, .7fr); gap: 24px; }
+}

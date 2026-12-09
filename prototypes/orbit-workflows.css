@@ -1,0 +1,49 @@
+.orbit-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.orbit-section-head h2 { margin: 0; letter-spacing: -.045em; }
+.orbit [aria-pressed="true"] { background: #dce5ff; border-color: #596baf; color: #1d316d; }
+.orbit-calendar-scroll { overflow-x: auto; }
+.orbit-calendar-grid {
+  min-width: 40rem;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  background: #cad4ed;
+  border: 1px solid #cad4ed;
+  border-radius: 8px;
+}
+.orbit-calendar-grid > b { padding: 12px; color: #e8eeff; background: #1a2e63; }
+.orbit-day { min-width: 0; min-height: clamp(88px, 12vh, 160px); padding: 6px; background: #fafbff; }
+.orbit-day.outside { background: #eff2f8; color: #50607d; }
+.orbit-day.today { box-shadow: inset 0 0 0 2px #425ec1; background: #e6edff; }
+.orbit-day-label { display: flex; align-items: center; justify-content: space-between; padding: 0 2px 5px; font-weight: 700; }
+.orbit-day-label .small { min-width: 34px; }
+.orbit-calendar-task {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 6px;
+  text-align: start;
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+  color: #263b75;
+  background: #e4ebff;
+}
+.orbit-calendar-task[data-state="overdue"] { color: #802922; background: #ffe9e3; }
+.orbit-calendar-task[data-state="complete"] { color: #155941; background: #d9f2e7; }
+.orbit-people { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 18px; }
+.orbit-person { border-top: 4px solid #435abb; }
+.orbit-person-metrics { display: flex; gap: 15px; flex-wrap: wrap; color: #43506b; }
+.orbit-person-metrics strong { display: block; font-size: 28px; color: #1a2e63; }
+.orbit-person progress { display: block; width: 100%; margin-block: 15px; accent-color: #3852b5; }
+.orbit-person-tasks { list-style: none; padding-left: 0; margin-bottom: 0; }
+.orbit-person-tasks li { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid #d7deed; padding: 8px 0; }
+.orbit-person-tasks button { min-width: 0; text-align: start; overflow-wrap: anywhere; }
+.orbit-person-tasks span { flex: none; color: #43506b; font-size: 12px; }

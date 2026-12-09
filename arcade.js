@@ -91,25 +91,70 @@
   addEventListener('resize',()=>{draw();}); stats();draw();
   // Every shuffle is a sequence of valid moves, so every board is solvable.
   const goal=[1,2,3,4,5,6,7,8,0];
-  let board=goal.slice(), opening=board.slice(), history=[], moves=0, seconds=0, puzzleStarted=false, solved=false;
+  let board=goal.slice(), opening=board.slice(), history=[], moves=0, seconds=0, puzzleStarted=false, solved=false, dailyDate=null, assisted=false;
   const grid=root.querySelector('.puzzle-board'),puzzleStatus=root.querySelector('#puzzle-status');
   const tiles=Array.from({length:9},(_,i)=>{const b=document.createElement('button');b.className='puzzle-tile';b.addEventListener('click',()=>move(i));grid.append(b);return b;});
   const neighbors=blank=>[blank-3,blank+3,blank%3>0?blank-1:-1,blank%3<2?blank+1:-1].filter(n=>n>=0&&n<9);
   const difficulty = root.querySelector('#puzzle-difficulty');
   const undo = root.querySelector('#puzzle-undo');
-  function paint(){tiles.forEach((tile,i)=>{tile.textContent=board[i]||'';tile.disabled=board[i]===0;tile.setAttribute('aria-label',board[i]?`Move tile ${board[i]}`:'Empty space');tile.classList.remove('hint-tile');});root.querySelector('#puzzle-moves').textContent=moves;root.querySelector('#puzzle-time').textContent=`${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`;grid.classList.toggle('is-solved',solved);undo.disabled=history.length===0;}
+  const recordKey = 'taquin.records.v1';
+  let records = {};
+  try {
+    const saved = JSON.parse(localStorage.getItem(recordKey) || '{}');
+    if (saved && typeof saved === 'object' && !Array.isArray(saved)) records = saved;
+  } catch { /* Personal records are optional. */ }
+  const record = document.createElement('p');
+  record.className = 'puzzle-record';
+  const dailyButton = document.createElement('button');
+  dailyButton.type = 'button';
+  dailyButton.className = 'arcade-button secondary';
+  dailyButton.textContent = 'Daily puzzle';
+  dailyButton.addEventListener('click', () => shuffle(new Date().toISOString().slice(0, 10)));
+  root.querySelector('#puzzle-shuffle').after(dailyButton);
+  puzzleStatus.before(record);
+  function recordMode() { return dailyDate ? 'daily' : difficulty.value; }
+  function getRecord() {
+    const value = records[recordMode()];
+    return value && Number.isInteger(value.moves) && value.moves > 0 && Number.isInteger(value.seconds) &&
+      value.seconds >= 0 && (!dailyDate || value.date === dailyDate) ? value : null;
+  }
+  function paintRecord() {
+    const label = dailyDate ? 'Daily puzzle · ' + dailyDate + ' UTC' : 'Personal best · ' + difficulty.selectedOptions[0].text;
+    const best = getRecord();
+    record.textContent = best ? label + ' · ' + best.moves + ' moves / ' + best.seconds + 's' : label + ' · No unassisted solve yet';
+    dailyButton.setAttribute('aria-pressed', String(Boolean(dailyDate)));
+  }
+  function saveRecord() {
+    if (assisted) return ' Hints or undo used.';
+    const best = getRecord();
+    if (best && (best.moves < moves || (best.moves === moves && best.seconds <= seconds))) return '';
+    records[recordMode()] = { moves, seconds, date: dailyDate };
+    try { localStorage.setItem(recordKey, JSON.stringify(records)); } catch { return ' Session best.'; }
+    return ' New personal best.';
+  }
+  function dailyRandom(date) {
+    let state = Number(date.replaceAll('-', ''));
+    return () => {
+      state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+      return state / 0x100000000;
+    };
+  }
+  function paint(){paintRecord();tiles.forEach((tile,i)=>{tile.textContent=board[i]||'';tile.disabled=board[i]===0;tile.setAttribute('aria-label',board[i]?`Move tile ${board[i]}`:'Empty space');tile.classList.remove('hint-tile');});root.querySelector('#puzzle-moves').textContent=moves;root.querySelector('#puzzle-time').textContent=`${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`;grid.classList.toggle('is-solved',solved);undo.disabled=history.length===0;}
   function resetBoard(note) {
-    board=opening.slice(); history=[]; moves=seconds=0; puzzleStarted=solved=false;
+    board=opening.slice(); history=[]; moves=seconds=0; puzzleStarted=solved=assisted=false;
     puzzleStatus.textContent=note; paint();
   }
-  function shuffle(){
+  function shuffle(date = null){
+    dailyDate = date;
+    if (dailyDate) difficulty.value = 'standard';
+    const random = dailyDate ? dailyRandom(dailyDate) : Math.random;
     const length={practice:8,standard:26,challenge:56}[difficulty.value]??26;
     let preferred;
     for(let attempt=0;attempt<9;attempt++){
       let previous=-1;
       const candidate=goal.slice();
       for(let i=0;i<length;i++){
-        const blank=candidate.indexOf(0),options=neighbors(blank).filter(n=>n!==previous),next=options[Math.floor(Math.random()*options.length)];
+        const blank=candidate.indexOf(0),options=neighbors(blank).filter(n=>n!==previous),next=options[Math.floor(random()*options.length)];
         [candidate[blank],candidate[next]]=[candidate[next],candidate[blank]];
         previous=blank;
       }
@@ -117,22 +162,22 @@
       if(difficulty.value==='practice' && heuristic(preferred)>0) break;
     }
     opening=heuristic(preferred)>0?preferred:[1,2,3,4,5,6,7,0,8];
-    const label=difficulty.options[difficulty.selectedIndex].text;
+    const label = dailyDate ? 'Daily' : difficulty.options[difficulty.selectedIndex].text;
     resetBoard(label+' board. Arrange 1–8 in order by moving a tile beside the empty space.');
   }
-  function move(index){if(solved)return;const blank=board.indexOf(0);if(!neighbors(blank).includes(index)){puzzleStatus.textContent='Choose a tile next to the empty space.';return;}history.push(board.slice());[board[index],board[blank]]=[board[blank],board[index]];moves++;puzzleStarted=true;solved=board.every((v,i)=>v===goal[i]);puzzleStatus.textContent=solved?`Puzzle solved in ${moves} moves and ${seconds} seconds.`:'Tile moved.';paint();tiles[blank].focus({preventScroll:true});}
+  function move(index){if(solved)return;const blank=board.indexOf(0);if(!neighbors(blank).includes(index)){puzzleStatus.textContent='Choose a tile next to the empty space.';return;}history.push(board.slice());[board[index],board[blank]]=[board[blank],board[index]];moves++;puzzleStarted=true;solved=board.every((v,i)=>v===goal[i]);puzzleStatus.textContent=solved?`Puzzle solved in ${moves} moves and ${seconds} seconds.${saveRecord()}`:'Tile moved.';paint();tiles[blank].focus({preventScroll:true});}
   undo.addEventListener('click',()=>{
     if(!history.length) return;
-    board=history.pop(); moves--; solved=false; puzzleStatus.textContent='Last move undone.'; paint();
+    board=history.pop(); moves--; solved=false; assisted=true; puzzleStatus.textContent='Last move undone.'; paint();
     if(undo.disabled) root.querySelector('#puzzle-hint').focus({preventScroll:true});
   });
-  difficulty.addEventListener('change',shuffle);
+  difficulty.addEventListener('change',()=>shuffle());
   root.querySelector('#puzzle-restart').addEventListener('click',()=>resetBoard('Opening board restored.'));
   grid.addEventListener('keydown',event=>{const blank=board.indexOf(0),delta={ArrowUp:-3,ArrowDown:3,ArrowLeft:-1,ArrowRight:1}[event.key];if(delta===undefined)return;event.preventDefault();const target=blank+delta;if(neighbors(blank).includes(target))move(target);});
   setInterval(()=>{if(puzzleStarted&&!solved&&selected==='puzzle'&&arcadeVisible&&!document.hidden){seconds++;root.querySelector('#puzzle-time').textContent=`${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`;}},1000);
-  root.querySelector('#puzzle-shuffle').addEventListener('click',shuffle);
+  root.querySelector('#puzzle-shuffle').addEventListener('click',()=>shuffle());
   function heuristic(b){return b.reduce((sum,v,i)=>v?sum+Math.abs(Math.floor(i/3)-Math.floor((v-1)/3))+Math.abs(i%3-(v-1)%3):sum,0);}
-  function hint(){if(solved)return;const heap=[],seen=new Map();const push=n=>{heap.push(n);let i=heap.length-1;while(i>0){const p=(i-1)>>1;if(heap[p].f<=n.f)break;heap[i]=heap[p];i=p;}heap[i]=n;};const pop=()=>{const top=heap[0],end=heap.pop();if(heap.length){let i=0;while(i*2+1<heap.length){let c=i*2+1;if(c+1<heap.length&&heap[c+1].f<heap[c].f)c++;if(heap[c].f>=end.f)break;heap[i]=heap[c];i=c;}heap[i]=end;}return top;};push({b:board.slice(),g:0,f:heuristic(board),first:null});let count=0;while(heap.length&&count++<60000){const n=pop(),key=n.b.join('');if(seen.has(key)&&seen.get(key)<=n.g)continue;seen.set(key,n.g);if(heuristic(n.b)===0){tiles[n.first].classList.add('hint-tile');puzzleStatus.textContent=`Try moving tile ${board[n.first]}.`;return;}const blank=n.b.indexOf(0);for(const next of neighbors(blank)){const b=n.b.slice();[b[blank],b[next]]=[b[next],b[blank]];push({b,g:n.g+1,f:n.g+1+heuristic(b),first:n.first??next});}}puzzleStatus.textContent='Try working on the top row first. A fresh board is one shuffle away.';}
+  function hint(){if(solved)return;const heap=[],seen=new Map();const push=n=>{heap.push(n);let i=heap.length-1;while(i>0){const p=(i-1)>>1;if(heap[p].f<=n.f)break;heap[i]=heap[p];i=p;}heap[i]=n;};const pop=()=>{const top=heap[0],end=heap.pop();if(heap.length){let i=0;while(i*2+1<heap.length){let c=i*2+1;if(c+1<heap.length&&heap[c+1].f<heap[c].f)c++;if(heap[c].f>=end.f)break;heap[i]=heap[c];i=c;}heap[i]=end;}return top;};push({b:board.slice(),g:0,f:heuristic(board),first:null});let count=0;while(heap.length&&count++<60000){const n=pop(),key=n.b.join('');if(seen.has(key)&&seen.get(key)<=n.g)continue;seen.set(key,n.g);if(heuristic(n.b)===0){assisted=true;tiles[n.first].classList.add('hint-tile');puzzleStatus.textContent=`Try moving tile ${board[n.first]}.`;return;}const blank=n.b.indexOf(0);for(const next of neighbors(blank)){const b=n.b.slice();[b[blank],b[next]]=[b[next],b[blank]];push({b,g:n.g+1,f:n.g+1+heuristic(b),first:n.first??next});}}puzzleStatus.textContent='Try working on the top row first. A fresh board is one shuffle away.';}
   root.querySelector('#puzzle-hint').addEventListener('click',hint);
   choices.forEach(button=>button.addEventListener('click',()=>{selected=button.dataset.game;choices.forEach(choice=>choice.setAttribute('aria-pressed',String(choice===button)));root.querySelector('#knife-panel').hidden=selected!=='knife';root.querySelector('#puzzle-panel').hidden=selected!=='puzzle';const frost=root.querySelector('#frost-panel');frost.hidden=selected!=='frost';const embed=frost.querySelector('iframe');if(selected==='frost'&&!embed.getAttribute('src'))embed.src=embed.dataset.src;try{embed.contentWindow?.setNativeForeground?.(arcadeVisible && selected==='frost' && !document.hidden);}catch{}if(selected==='knife')schedule();}));
   shuffle();

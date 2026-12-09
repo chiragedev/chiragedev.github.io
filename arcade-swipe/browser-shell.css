@@ -19,3 +19,29 @@ body{max-width:520px;margin:auto;box-shadow:0 0 100px #0006}.web-embed .app-bar,
     background: radial-gradient(ellipse at center, transparent 10%, #080b197a 92%), var(--game-surface);
   }
 }
+
+.discover-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 6px 16px;
+}
+.discover-actions .button { min-height: 44px; }
+@media (min-width: 900px) {
+  body:not(.web-embed) #hub:has(.discover-actions) {
+    background: radial-gradient(ellipse at top right, #6c78ff1e, transparent 60%);
+  }
+  body:not(.web-embed) #hub:has(.discover-actions) .hub-header h2 {
+    font-size: clamp(48px, 7vw, 110px);
+    letter-spacing: -.075em;
+  }
+  body:not(.web-embed) .discover-actions + .search-box {
+    width: min(100%, 42rem);
+  }
+  body:not(.web-embed) .discover-featured {
+    grid-column: span 2;
+  }
+  body:not(.web-embed) .discover-featured .cover {
+    min-height: clamp(225px, 30vh, 400px);
+  }
+}

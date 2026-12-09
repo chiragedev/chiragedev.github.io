@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <meta name="description" content="Compare illustrative DariFi property scenarios side by side.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Property Workbench — DariFi</title>
+  <link rel="stylesheet" href="../../fonts.css">
+  <link rel="stylesheet" href="workbench.css">
+  <script src="workbench.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to workbench</a>
+  <header class="topbar">
+    <a class="brand" href="../"><span>D</span> DariFi</a>
+    <nav aria-label="DariFi"><a href="../properties/">Properties</a><a href="../contracts/">Contracts</a><a href="../portfolio/">Sample portfolio</a></nav>
+    <a class="archive" href="../../#work">Project archive</a>
+  </header>
+  <main id="main">
+    <header class="intro">
+      <div>
+        <p class="eyebrow">DariFi · Scenario lab</p>
+        <h1>Property<br>Workbench<span>.</span></h1>
+      </div>
+      <div class="intro-side">
+        <p>Compare sample properties and see how vacancy and costs affect the same share scenario across each one.</p>
+        <a class="button" href="#compare">Jump to comparison <span aria-hidden="true">↓</span></a>
+      </div>
+    </header>
+    <p class="disclosure">Illustrative data in MAD. No listings are available to purchase. The workbench never connects to a wallet.</p>
+    <div class="workspace">
+      <section class="panel inventory" aria-labelledby="inventory-heading">
+        <div class="section-title">
+          <div><h2 id="inventory-heading">Sample properties</h2><p>Compare up to three.</p></div>
+          <button type="button" id="saved" aria-pressed="false">Saved only</button>
+        </div>
+        <div class="filters">
+          <label>Search<input type="search" id="search" placeholder="Name, city or type"></label>
+          <label>City<select id="city"><option value="">All cities</option></select></label>
+          <label>Sort by<select id="sort"><option value="price">Share cost</option><option value="yield">Sample yield</option><option value="area">Area</option></select></label>
+        </div>
+        <ul id="properties" class="properties" aria-label="Matching properties"></ul>
+        <p id="no-properties" class="empty" hidden>No properties match these filters.</p>
+      </section>
+      <section class="panel compare" id="compare" aria-labelledby="compare-heading">
+        <div class="section-title">
+          <div><h2 id="compare-heading">Compare scenarios</h2><p>These assumptions apply to each selected property.</p></div>
+          <button type="button" id="reset">Reset assumptions</button>
+        </div>
+        <div class="assumptions">
+          <label>Sample shares<input type="number" id="shares" min="1" max="10000" step="1" inputmode="numeric" required></label>
+          <label>Vacancy (%)<input type="number" id="vacancy" min="0" max="100" step="1" inputmode="numeric" required></label>
+          <label>Operating costs (%)<input type="number" id="costs" min="0" max="100" step="1" inputmode="numeric" required></label>
+        </div>
+        <p id="invalid" class="empty" role="status" hidden>Enter whole numbers in the displayed ranges to update the comparison.</p>
+        <div class="results" id="results"></div>
+        <div class="compare-footer">
+          <p>Monthly estimate = share cost × sample yield × occupied share × income after costs ÷ 12. Excludes tax, financing and resale.</p>
+          <div class="actions"><button type="button" id="share">Copy scenario link</button><button type="button" class="accent" id="export">Download CSV</button></div>
+        </div>
+        <p id="feedback" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -97,3 +97,76 @@
   .geo .toolbar:not(.geo-route-builder .toolbar) { gap:7px; }
   .geo #place-category { flex:1 1 100%; max-width:none; }
 }
+
+.geo .geo-hero-action {
+  margin-top: 16px;
+  border-color: #d0ecb5;
+  background: #d0ecb5;
+  color: #142a1d;
+}
+.geo .geo-header-compact { min-height: 0; }
+.geo .geo-header-compact .geo-header-copy { padding: clamp(18px, 2.5vw, 42px); }
+.geo .geo-header-compact h1 { font-size: clamp(27px, 3.7vw, 64px); }
+.geo .geo-header-compact .geo-header-image { min-height: 0; }
+.geo .tabs { grid-template-columns: repeat(5,minmax(0,1fr)); }
+.geo .geo-guide-grid {
+  display: grid;
+  grid-template-columns: minmax(0,2fr) minmax(230px,1fr);
+  gap: clamp(14px,2vw,34px);
+  align-items: start;
+}
+.geo .geo-guide-current { overflow: hidden; padding: 0; }
+.geo-guide-cover {
+  display: grid;
+  align-content: end;
+  min-height: clamp(190px,32vh,440px);
+  padding: clamp(18px,3.5vw,72px);
+  color: #fff;
+  background: linear-gradient(0deg,#112d24f2,transparent),url('../assets/geopark/mountains.jpg') center / cover;
+}
+.geo-guide-cover[data-topic="field"], .geo-guide-cover[data-topic="fossils"] {
+  background-image: linear-gradient(0deg,#112d24f2,transparent),url('../assets/geopark/forest.jpg');
+}
+.geo-guide-cover .eyebrow { color: #d9edc5; }
+.geo-guide-cover h2 { margin-bottom: 0; font-size: clamp(34px,6vw,96px); line-height: .95; }
+.geo-guide-body { padding: clamp(16px,2.5vw,45px); }
+.geo-guide-body > p:first-child { max-width: 66ch; color: var(--muted); }
+.geo-guide-clock {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 12px;
+  margin-top: 24px;
+}
+.geo-guide-clock span { display: block; font-size: .85rem; }
+.geo-guide-clock strong {
+  font: 600 clamp(33px,5vw,76px)/1 'Space Grotesk',sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.geo :is(.geo-plan-progress,#guide-progress) { display: block; width: 100%; margin-block: 12px 8px; accent-color: #397959; }
+.geo-guide-actions { margin-top: 16px; }
+.geo-guide-order ol { margin: 16px 0; padding-inline-start: 25px; }
+.geo-guide-order li { padding: 10px; border-bottom: 1px solid var(--line); }
+.geo-guide-order li[aria-current] { background: #e1edd6; color: #143f2f; }
+.geo-guide-order li span { display: block; font-size: .85rem; color: var(--muted); }
+.geo-guide-journal {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,260px),1fr));
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+}
+.geo-field-note { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 740px) {
+  .geo .geo-guide-grid { grid-template-columns: 1fr; }
+  .geo .tabs { grid-template-columns: repeat(auto-fit,minmax(80px,1fr)); }
+  .geo .geo-header-compact .geo-header-image { display: none; }
+}
+@media print {
+  .geo .topbar, .geo .notice, .geo .geo-header, .geo .tabs, .geo .footer-tools,
+  .geo .actions, .geo #save-note, .geo .map-controls, .geo .geo-stop-list, .geo #toast { display: none; }
+  .geo .shell { padding: 0; }
+  .geo .geo-itinerary-layout { display: block; }
+  .geo .geo-itinerary-layout > aside { margin-top: 20px; }
+  .geo :is(.geo-itinerary,.geo-guide-journal > li) { break-inside: avoid; }
+}
