@@ -1,0 +1,8 @@
+/* Keep the exported marketplace readable on large portfolio displays. */
+@media (min-width: 1200px) {
+  .max-w-6xl.mx-auto,
+  .max-w-5xl.mx-auto {
+    max-width: none;
+    padding-inline: clamp(32px, 3.5vw, 88px);
+  }
+}

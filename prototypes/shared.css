@@ -5,3 +5,14 @@
 /* Connected workflows, with room to breathe. */
 .story-cover{display:block;width:100%;max-height:260px;aspect-ratio:16/10;object-fit:cover;border-radius:16px;margin-bottom:20px}.photo-note{font-size:10px!important;color:#59675c}.geo-discovery{background:#163e32;color:#f0f4e8;display:grid;grid-template-columns:1fr 1fr;gap:35px;border-radius:25px;overflow:hidden;margin-bottom:35px}.geo-discovery>div{padding:38px}.geo-discovery h2{font-size:42px;letter-spacing:-2px;line-height:1.07}.geo-discovery p:not(.eyebrow){color:#d0dfcd;line-height:1.7}.geo-discovery small{display:block;font-size:10px;margin-top:20px;color:#c5d7be}.geo-discovery img{width:100%;height:100%;object-fit:cover;min-height:300px}.geo-discovery button:not(.primary){color:#f0f4e8;border-color:#ffffff60}.geo-discovery .eyebrow{color:#c5dca2}.map-controls{display:flex;justify-content:end;align-items:center;gap:12px;margin-bottom:10px;font-size:12px}.map-controls button{padding:6px 13px}.passport{padding:15px;border-radius:12px;background:#dceccb;color:#284824;margin:20px 0}.checklist label{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #dedeea}.checklist input{width:18px;height:18px;accent-color:#6751df}.checklist button{margin-left:auto;padding:3px 10px}.inline-form{display:flex;gap:10px;margin:20px 0}.inline-form input{min-width:0;flex:1}.section-gap{margin-top:35px}.topbar{box-shadow:0 12px 35px #25283a0d,inset 0 1px #fff;background:#ffffffbd;backdrop-filter:blur(18px)}.place-card,.stat,.panel{box-shadow:0 8px 30px #25283a06}.place-card{transition:transform .25s,box-shadow .25s}.place-card:hover{transform:translateY(-3px);box-shadow:0 15px 35px #25283a0d}@media(max-width:700px){.geo-discovery{grid-template-columns:1fr;gap:0}.geo-discovery>div{padding:26px}.geo-discovery img{height:200px;min-height:0}.geo-discovery h2{font-size:35px}.inline-form{flex-wrap:wrap}}@media(prefers-reduced-motion:reduce){.place-card{transition:none}.place-card:hover{transform:none}}
 .cms .intro-card form{background:#ffffffed;color:#202435;padding:23px;border-radius:16px;margin-top:22px}.cms .intro-card form label{color:#202435}.cms .intro-card form p{color:#8d263d}.map-controls{padding:12px 16px 0}
+
+.shell {
+  width: 100%;
+  max-width: none;
+  padding-inline: clamp(16px, 2.8vw, 64px);
+}
+@media (min-width: 1150px) {
+  main.shell, main > .shell { min-height: 70vh; }
+  .board { gap: clamp(16px, 1.6vw, 32px); }
+  .split { gap: clamp(18px, 2vw, 38px); }
+}

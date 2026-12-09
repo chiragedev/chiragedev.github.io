@@ -23,3 +23,15 @@
 .compare-card a { text-decoration:underline; text-underline-offset:3px; }
 .compare-tray button:disabled { opacity:.55; cursor:not-allowed; }
 .compare-toggle:focus-visible,.compare-tray button:focus-visible,.compare-dialog :is(button,a):focus-visible { outline:2px solid #554929; outline-offset:3px; }
+
+.store-nav { max-width: none; }
+.store-hero, .store-section, .editorial, .store-footer { max-width: none; }
+@media (min-width: 1200px) {
+  .store-hero, .store-section, .editorial, .store-footer {
+    padding-inline: clamp(32px, 3vw, 72px);
+  }
+  .store-hero { min-height: clamp(580px, 73vh, 960px); }
+  .store-hero h1 { font-size: clamp(4.5rem, 8vw, 10rem); }
+  .hero-object img { max-width: min(100%, 740px); }
+  .product-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+}

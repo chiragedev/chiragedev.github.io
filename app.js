@@ -88,7 +88,8 @@ let lastProjectButton;
 document.querySelectorAll('[data-project]').forEach(button => button.addEventListener('click', () => {
   const project = projects[button.dataset.project]; if (!project) return;
   lastProjectButton = button;
-  document.querySelector('.dialog-content').innerHTML = `<p class="eyebrow">${project.category}</p><h2 id="dialog-title">${project.title}</h2><p>${project.intro}</p><h3>Project scope</h3><ul>${project.scope.map(item => `<li>${item}</li>`).join('')}</ul><h3>Tools & technologies</h3><p>${project.stack}</p><h3>About this preview</h3><p>${project.note}</p><div class="dialog-actions">${project.live ? `<a class="pill light" href="${project.live}" ${button.dataset.project === 'taquin' ? 'data-play-taquin' : 'target="_blank" rel="noopener noreferrer"'}>${project.linkLabel ?? (project.prototype ? 'Open working prototype' : 'Visit website')} <span aria-hidden="true">+</span></a>` : ''}</div>`;
+  dialog.dataset.project = button.dataset.project;
+  document.querySelector('.dialog-content').innerHTML = `<div class="dialog-lead"><p class="eyebrow">${project.category}</p><h2 id="dialog-title">${project.title}</h2><p>${project.intro}</p></div><div class="dialog-details"><h3>Project scope</h3><ul>${project.scope.map(item => `<li>${item}</li>`).join('')}</ul><h3>Tools & technologies</h3><p>${project.stack}</p><h3>About this preview</h3><p>${project.note}</p><div class="dialog-actions">${project.live ? `<a class="pill light" href="${project.live}" ${button.dataset.project === 'taquin' ? 'data-play-taquin' : 'target="_blank" rel="noopener noreferrer"'}>${project.linkLabel ?? (project.prototype ? 'Open working prototype' : 'Visit website')} <span aria-hidden="true">+</span></a>` : ''}</div></div>`;
   if (button.dataset.project === 'dari') {
     const explorer = document.createElement('section');
     explorer.className = 'architecture-explorer';
@@ -103,7 +104,7 @@ document.querySelectorAll('[data-project]').forEach(button => button.addEventLis
     const describe = () => { result.textContent = layers[chooser.value]; };
     chooser.addEventListener('change', describe);
     describe();
-    dialog.querySelector('.dialog-content').append(explorer);
+    dialog.querySelector('.dialog-details').append(explorer);
   }
   if (button.dataset.project === 'rise') {
     const guide = document.createElement('details');
