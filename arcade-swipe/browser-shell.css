@@ -45,3 +45,12 @@ body{max-width:520px;margin:auto;box-shadow:0 0 100px #0006}.web-embed .app-bar,
     min-height: clamp(225px, 30vh, 400px);
   }
 }
+
+/* Desktop discovery should prioritize actual game covers. */
+@media (min-width:900px) {
+  body:not(.web-embed) #hub:has(.discover-actions){background:var(--ui-base);}
+  body:not(.web-embed) #hub:has(.discover-actions) .hub-header h2{font-size:clamp(34px,4vw,56px);letter-spacing:-.045em;}
+  body:not(.web-embed) .hub-story{min-height:clamp(210px,28vh,320px);padding:24px;}
+  body:not(.web-embed) .hub-story h3{font-size:clamp(30px,3vw,48px);}
+  body:not(.web-embed) .discover-featured .cover{min-height:clamp(200px,26vh,320px);}
+}

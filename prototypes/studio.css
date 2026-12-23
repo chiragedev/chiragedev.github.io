@@ -111,3 +111,15 @@
   .geo .geo-header-image { min-height: 125px; }
   .orbit .title-row .actions { justify-content: start; }
 }
+/* Scope usability fixes to the two local workspaces; preserve their distinct identity. */
+:is(.orbit,.cms) .title-row { padding: clamp(17px,2.2vw,40px); align-items: center; }
+:is(.orbit,.cms) .title-row h1 { font-size: clamp(2.15rem,4vw,4.8rem); line-height: 1.03; letter-spacing: -.048em; }
+.cms .title-row h1 { font-family: Georgia,serif; }
+.orbit .title-row button:not(.primary) { color:#16254c; background:#fff; border-color:#c5d2ef; }
+:is(.orbit,.cms) .title-row button:focus-visible { outline: 3px solid #f5cb75; outline-offset: 3px; }
+:is(.orbit,.cms) .stats { gap: 8px; margin-block: 12px; }
+:is(.orbit,.cms) .stat { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 12px; min-width: 0; border-radius: 4px; }
+:is(.orbit,.cms) .stat strong { font-size: clamp(1.35rem,2.6vw,2.35rem); font-variant-numeric: tabular-nums; }
+:is(.orbit,.cms) .stat small { overflow-wrap: anywhere; }
+.cms .stat { border-top: 1px solid var(--line); }
+@media(max-width:760px){:is(.orbit,.cms) .title-row {align-items:start;}:is(.orbit,.cms) .stat { flex-wrap:wrap; padding:9px; }}

@@ -52,12 +52,12 @@ const entries = {
 };
 const initialRecords = [
   ['auth','08:44','New'], ['registry','08:31','In review'], ['normal','08:23','New'],
-  ['service','08:19','New'], ['group','08:12','Benign'], ['audit','08:03','Confirmed']
+  ['service','08:19','New'], ['group','08:12','Benign'], ['audit','08:03','Benign']
 ];
 const makeSample = () => ({
   next: 7, records: [...initialRecords].reverse().map(([kind, time, status], i) => ({
     id: i + 1, kind, time, status, note: kind === 'group' ? 'Reviewed the synthetic support-access ticket.' :
-      kind === 'audit' ? 'Confirmed expected policy change against the synthetic change log.' : ''
+      kind === 'audit' ? 'Reviewed the expected policy change against the synthetic change log.' : ''
   }))
 });
 

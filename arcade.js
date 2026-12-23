@@ -112,6 +112,11 @@
   dailyButton.addEventListener('click', () => shuffle(new Date().toISOString().slice(0, 10)));
   root.querySelector('#puzzle-shuffle').after(dailyButton);
   puzzleStatus.before(record);
+  const persistenceNote = document.createElement('span');
+  persistenceNote.className = 'puzzle-persistence-note';
+  persistenceNote.textContent = 'Only personal bests are saved when browser storage is available. Reloading resets the current board.';
+  root.querySelector('#puzzle-panel .game-credit').append(persistenceNote);
+  root.querySelector('#puzzle-panel .game-top h3').textContent = 'Taquin';
   function recordMode() { return dailyDate ? 'daily' : difficulty.value; }
   function getRecord() {
     const value = records[recordMode()];

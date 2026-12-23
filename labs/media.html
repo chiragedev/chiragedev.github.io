@@ -7,7 +7,7 @@
   <meta name="description" content="An interactive composition studio for a text-to-short-video pipeline.">
   <title>Story Studio | Project Archive</title>
   <link rel="stylesheet" href="../fonts.css">
-  <link rel="stylesheet" href="media-studio.css?v=production-desk">
+  <link rel="stylesheet" href="media-studio.css?v=focused-workspace">
   <script src="media-studio.js?v=production-desk" defer></script>
 </head>
 <body>
@@ -19,8 +19,8 @@
   </header>
   <main id="main">
     <div class="intro">
-      <div><p class="kicker">MEDIA AUTOMATION / WORKSPACE 02</p><h1>Story Studio<span>.</span></h1><p>Turn a short Reddit-style story into a timed storyboard. Tune the framing and captions, then export the files for a rendering pipeline.</p></div>
-      <div class="intro-note"><strong>Browser video studio</strong><span>Compose a captioned video from your own script or a fictional sample. Rendering stays on this device.</span></div>
+      <div><h1>Story Studio</h1><p>Turn a short Reddit-style story into a timed storyboard. Tune the framing and captions, then export the files for a rendering pipeline.</p></div>
+      <div class="intro-note"><span>Fictional sample or your own script · Local, silent WebM rendering</span></div>
     </div>
     <div class="project-bar" aria-label="Project files">
       <p id="draft-status" class="draft-status" aria-live="polite">Draft saves on this device</p>
@@ -32,7 +32,7 @@
     </div>
     <div class="workspace">
       <section class="panel editor" aria-labelledby="script-heading">
-        <div class="panel-title"><span class="step">01</span><div><p class="kicker">SOURCE</p><h2 id="script-heading">Script editor</h2></div></div>
+        <div class="panel-title"><div><h2 id="script-heading">Script editor</h2></div></div>
         <label for="story">Sample story</label>
         <select id="story"><option value="bakery">The bakery shift</option><option value="design">The stubborn prototype</option><option value="commute">The quiet commute</option><option value="custom">Custom script</option></select>
         <label for="story-title">On-screen title</label>
@@ -40,7 +40,7 @@
         <label for="script">Narration <span>One scene per line</span></label>
         <textarea id="script" rows="8" maxlength="2400" spellcheck="true"></textarea>
         <p class="hint"><output id="word-count">0 words</output> · The draft autosaves on this device.</p>
-        <div class="panel-title secondary"><span class="step">02</span><div><p class="kicker">COMPOSITION</p><h2>Format &amp; captions</h2></div></div>
+        <div class="panel-title secondary"><div><h2>Format &amp; captions</h2></div></div>
         <div class="options">
           <div><label for="format">Aspect ratio</label><select id="format"><option value="vertical">9:16 · Vertical</option><option value="square">1:1 · Square</option><option value="landscape">16:9 · Landscape</option></select></div>
           <div><label for="pace">Narration pace</label><select id="pace"><option value="125">Deliberate · 125 wpm</option><option value="155" selected>Natural · 155 wpm</option><option value="185">Fast · 185 wpm</option></select></div>
@@ -51,7 +51,7 @@
         </div>
       </section>
       <section class="panel preview" aria-labelledby="preview-heading">
-        <div class="panel-title"><span class="step">03</span><div><p class="kicker">PLAYER</p><h2 id="preview-heading">Composition preview</h2></div><span id="dimensions" class="badge">1080 × 1920</span></div>
+        <div class="panel-title"><div><h2 id="preview-heading">Composition preview</h2></div><span id="dimensions" class="badge">1080 × 1920</span></div>
         <div class="canvas"><div class="frame" id="frame" data-format="vertical" data-style="boxed" data-position="bottom" data-palette="violet">
           <span class="frame-watermark">STORY STUDIO</span>
           <div class="frame-title" id="frame-title"></div>
@@ -83,12 +83,12 @@
       </section>
     </div>
     <section class="panel review" aria-labelledby="storyboard-heading">
-      <div class="panel-title"><span class="step">04</span><div><p class="kicker">TIMELINE</p><h2 id="storyboard-heading">Storyboard</h2></div><span class="badge" id="scene-count"></span></div>
+      <div class="panel-title"><div><h2 id="storyboard-heading">Storyboard</h2></div><span class="badge" id="scene-count"></span></div>
       <ol id="scenes"></ol>
       <p class="hint" id="empty" hidden>Add narration to generate scenes and captions.</p>
     </section>
     <section class="panel exports" aria-labelledby="export-heading">
-      <div class="panel-title"><span class="step">05</span><div><p class="kicker">HANDOFF</p><h2 id="export-heading">Export files</h2></div></div>
+      <div class="panel-title"><div><h2 id="export-heading">Export files</h2></div></div>
       <p>Download estimated subtitle timings or a reusable project file for this studio.</p>
       <div class="buttons"><button type="button" data-export="srt">Download SRT</button><button type="button" data-export="vtt">Download WebVTT</button><button type="button" data-export="json">Save project JSON</button></div>
       <p class="hint" id="export-status" role="status"></p>
