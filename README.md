@@ -17,3 +17,6 @@ Publish main from the repository root using GitHub Pages. No build server or API
 
 ## Research labs
 Mini SOC is a synthetic alert-triage console. The Reddit-style video pipeline is a local storyboard and caption-planning studio. Neither connects to live telemetry or Reddit; the studio can render silent captioned WebM in supported browsers. Taquin includes three scramble settings, hints, undo and same-board restart. The project directory distinguishes live products, prototypes and testnet case studies. The RiseHub preview shows its production homepage as captured in December 2026.
+
+## Buyer-facing archive edition
+The project gallery uses browser captures from the actual hosted demo surfaces (not invented interface mockups). RiseHub and Arcade Swipe retain original captures. New project entry paths group work by problem; the directory includes CueLab and two independently built synthetic proof case studies (DateNormalize and Avatar Book), neither presented as commissioned client work. The city-light atlas restores the prior seven Moroccan city masks with the 10.5-second soft reveal and reduced-motion fallback. No changes to standalone project runtime or external storefront.
