@@ -69,3 +69,23 @@
 .history-metrics dt { color: #d4dfca; font-size: clamp(.75rem, 1.2vw, 1rem); }
 .history-metrics dd { margin: .25rem 0 0; font: 700 clamp(1.6rem, 4vw, 3.5rem)/1 'Space Grotesk', sans-serif; }
 .order-history > select { margin-bottom: 1rem; max-width: 100%; }
+
+/* Editorial product storefront: reduce chrome without changing shopping controls. */
+.store-hero { min-height: 0; padding-block: clamp(32px, 4vw, 76px); gap: clamp(20px,4vw,72px); background: #1b211b; }
+.store-hero h1 { font-size: clamp(2.6rem, 5.4vw, 5.8rem); line-height: 1.03; letter-spacing: -.045em; margin: 0 0 22px; max-width: 13ch; }
+.hero-object { min-height: 0; background: none; }
+.hero-object img { animation: none; filter: none; max-width: min(100%, 475px); }
+.hero-note { margin-top: 24px; line-height: 1.5; font-size: .92rem; align-items: flex-start; }
+.hero-note a { text-decoration: underline; text-underline-offset: 4px; }
+.hero-note strong { display: inline-block; color: #f6ac79; margin-inline-start: 8px; }
+.hero-note span { letter-spacing: 0; font-size: .82rem; }
+.store-hero + .store-section { padding-top: clamp(30px,4vw,56px); }
+.store-nav { background: #242923; box-shadow: none; border-radius: 12px; }
+.stale-notice { margin: 10px clamp(16px,3vw,48px); padding: 14px 18px; border: 1px solid #f6ac79; color:#fff1de; background:#352920; border-radius: 6px; }
+.stale-notice[hidden] { display: none; }
+.stale-notice button { color: #151715; background: #f6ac79; font-weight: 700; margin: 8px 0 0 8px; }
+@media(max-width:800px){.store-hero {padding: 30px 24px;}.hero-object img {max-width: min(100%,315px);}.store-hero h1{max-width: 17ch;}.store-hero .hero-note{margin: 20px 0 4px;}.store-nav nav{gap:16px;}.hero-object{max-width:100%;}.hero-copy{min-width:0;}}
+/* A single intentional product-stage light preserves the original product-art identity. */
+.store-hero { background: radial-gradient(ellipse at 74% 42%,#344039 0%,#1b211b 60%); }
+.hero-object img { filter: drop-shadow(0 24px 26px #080d0a66); animation: levitate 9s ease-in-out infinite; }
+@media(prefers-reduced-motion:reduce){.hero-object img{animation:none!important;}}

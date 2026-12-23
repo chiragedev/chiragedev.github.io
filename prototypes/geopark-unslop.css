@@ -1,0 +1,43 @@
+/* Museum wayfinding: the map is the main attraction, not a billboard. */
+@media screen {
+  .geo .geo-header {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    border: 1px solid #123e31;
+    margin-bottom: 12px;
+    border-radius: 9px;
+  }
+  .geo .geo-header-copy { padding: clamp(17px, 2vw, 30px); }
+  .geo .geo-header h1 { font-size: clamp(32px, 3.35vw, 49px); line-height: 1.05; margin-bottom: 8px; }
+  .geo .geo-header-image { min-height: 164px; background-position: center 58%; }
+  .geo .geo-hero-action { margin-top: 12px; border-radius: 6px; }
+  .geo .geo-header-compact { grid-template-columns: minmax(0, 1fr); }
+  .geo .geo-header-compact .geo-header-copy { padding: 16px 22px; }
+  .geo .geo-header-compact h1 { font-size: clamp(25px, 2.4vw, 34px); }
+  .geo .geo-header-compact .geo-header-image { display: none; }
+  .geo .geo-header-image span { letter-spacing: 0; }
+  .geo .tabs { margin-bottom: 16px; }
+  .geo .map-panel { box-shadow: 0 4px 0 #d2ddd0; }
+  .geo .place-card .story-cover { height: clamp(145px, 17vw, 225px); }
+  .geo .geo-guide-cover { min-height: clamp(151px, 23vh, 230px); padding: clamp(18px, 2.5vw, 34px); }
+  .geo .geo-guide-cover h2 { font-size: clamp(28px, 3.2vw, 47px); line-height: 1.05; }
+  .geo .geo-room { filter: drop-shadow(0 3px 0 #c3d4c4); }
+  .geo .geo-map-toolbar .eyebrow { text-transform: none; letter-spacing: .015em; color: #526357; font-size: 12px; }
+  .geo button:focus-visible, .geo a:focus-visible, .geo select:focus-visible, .geo input:focus-visible, .geo textarea:focus-visible {
+    outline: 3px solid #86551f;
+    outline-offset: 2px;
+  }
+}
+@media screen and (max-width: 760px) {
+  .geo .geo-header { grid-template-columns: minmax(0, 1fr) minmax(96px, .45fr); }
+  .geo .geo-header-copy { padding: 18px 14px; }
+  .geo .geo-header-image { min-height: 0; background-position: 61% center; }
+  .geo .geo-header-compact { grid-template-columns: minmax(0, 1fr); }
+  .geo .geo-header-compact .geo-header-copy { padding: 14px; }
+}
+@media screen and (max-width: 390px) {
+  .geo .geo-header { grid-template-columns: minmax(0, 1fr) 79px; }
+  .geo .geo-header h1 { font-size: 30px; }
+  .geo .geo-header-compact { grid-template-columns: minmax(0, 1fr); }
+  .geo .geo-header-compact h1 { font-size: 26px; }
+}

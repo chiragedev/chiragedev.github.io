@@ -6,8 +6,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="description" content="A browser-based security operations desk for triaging synthetic Windows endpoint alerts.">
   <title>Mini SOC · Detection Desk</title>
-  <link rel="stylesheet" href="soc-desk.css?v=casework">
-  <script src="soc-desk.js?v=casework" defer></script>
+  <link rel="stylesheet" href="soc-desk.css?v=console-2">
+  <script src="soc-desk.js?v=console-2" defer></script>
 </head>
 <body>
   <a class="skip" href="#desk">Skip to analyst desk</a>
@@ -28,7 +28,7 @@
       <div><dt>Open alerts</dt><dd id="total-open">0</dd><small>New or in review</small></div>
       <div><dt>High priority</dt><dd id="total-high">0</dd><small>High-severity alerts still open</small></div>
       <div><dt>Events observed</dt><dd id="total-events">0</dd><small>Includes unmatched telemetry</small></div>
-      <div><dt>Reviewed alerts</dt><dd id="total-reviewed">0</dd><small>Confirmed or closed as benign</small></div>
+      <div><dt>Reviewed alerts</dt><dd id="total-reviewed">0</dd><small>Confirmed findings or benign closures</small></div>
     </dl>
     <section class="scenario panel" aria-label="Generate synthetic events">
       <div><h2>Scenario replay</h2><p>Replay one event or load a correlated endpoint investigation.</p></div>
@@ -49,13 +49,13 @@
     </section>
     <div class="workspace">
       <section class="panel queue" aria-labelledby="queue-title">
-        <div class="panel-head"><div><p class="eyebrow">01 / Intake</p><h2 id="queue-title">Analyst queue</h2></div><button id="export" type="button">Export JSON</button></div>
+        <div class="panel-head"><div><p class="eyebrow">01 / Intake</p><h2 id="queue-title">Analyst queue</h2></div><button id="export" type="button">Export all JSON</button></div>
         <div class="filters">
           <label class="search">Search<input type="search" id="search" placeholder="Alert, host or rule ID"></label>
           <label>Severity<select id="severity"><option value="">All severities</option><option>High</option><option>Medium</option><option>Low</option></select></label>
           <label>Status<select id="status-filter"><option value="">All statuses</option><option>New</option><option>In review</option><option>Confirmed</option><option>Benign</option></select></label>
         </div>
-        <div class="results"><p id="results-count"></p><button id="order" type="button">Sort: newest first</button></div>
+        <div class="results"><p id="results-count" role="status" aria-live="polite" aria-atomic="true"></p><button id="order" type="button">Sort: newest first</button></div>
         <ol class="alerts" id="alerts" aria-label="Matching alerts"></ol>
       </section>
       <section class="panel detail" aria-labelledby="detail-title">
