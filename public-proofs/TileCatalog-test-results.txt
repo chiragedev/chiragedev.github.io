@@ -1,0 +1,12 @@
+test_800_records (test_preflight.PreflightTests.test_800_records) ... ok
+test_bad_header (test_preflight.PreflightTests.test_bad_header) ... ok
+test_custom_mapping (test_preflight.PreflightTests.test_custom_mapping) ... ok
+test_duplicates_normalized_numeric_and_case (test_preflight.PreflightTests.test_duplicates_normalized_numeric_and_case) ... ok
+test_invalid_values (test_preflight.PreflightTests.test_invalid_values) ... ok
+test_no_overwrite_and_bad_mapping (test_preflight.PreflightTests.test_no_overwrite_and_bad_mapping) ... ok
+test_unsafe_spreadsheet_prefix (test_preflight.PreflightTests.test_unsafe_spreadsheet_prefix) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.108s
+
+OK
