@@ -70,3 +70,21 @@
 .nav .wordmark,footer .wordmark{font-size:clamp(18px,2vw,27px);letter-spacing:-.07em;white-space:nowrap}
 @media(max-width:700px){.nav .wordmark{font-size:clamp(16px,5.3vw,23px)}}
 .proof-footer>a{color:#e1efff;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+
+/* Final visual polish: retain the intentional atlas; simplify the evidence surfaces. */
+.cover-copy h1{max-width:7ch;font-size:clamp(66px,8.8vw,134px);line-height:.94;letter-spacing:-.065em}
+.path-grid{gap:0;border-top:1px solid var(--proof-line)}
+.path-grid a{border:0;border-bottom:1px solid var(--proof-line);border-radius:0;background:transparent;min-height:104px;padding:16px 32px 16px 0}
+.path-grid a:hover,.path-grid a:focus-visible{background:#202b38;outline-offset:-2px}
+.path-grid strong{line-height:1.25}
+.path-grid b{right:12px;top:17px}
+.path-grid a>span:last-of-type{max-width:24ch}
+.work .capture-art,.proof-card,.work>#project-rise{border-radius:6px}
+.proof-stats strong,.proof-table,#directory-count{font-variant-numeric:tabular-nums}
+.proof-content .project-kicker{font-size:12px;text-transform:none;letter-spacing:.025em}
+.proof-footer{font-size:13px}
+.work .reveal{opacity:1!important;transform:none!important;transition:none!important}
+.proof-card .case-link,.proof-footer a,.directory-filters button{min-height:36px}
+.proof-footer a{display:inline-flex;align-items:center}
+@media(max-width:700px){.cover-copy h1{font-size:clamp(54px,13vw,89px)}.path-grid a{min-height:100px;padding:12px 24px 12px 6px}.path-grid b{right:7px;top:12px}}
+@media(prefers-reduced-motion:reduce){.work .project-art,.path-grid a,.proof-card{transition:none!important}}
