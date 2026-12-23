@@ -1,0 +1,8 @@
+RiseHub PDF Asset Studio synthetic integration tests
+PASS: PDF opened and reported 3 pages, rendered using local PDFium helper.
+PASS: Five original editable layouts generated PNG images using the same canvas code as the UI. All PNGs decoded at 2000 x 2000.
+PASS: Export ZIP parsed using Python zipfile; CRC checks passed.
+PASS: Original PDF absent when checkbox off; when on, original bytes matched demo PDF exactly.
+PASS: Metadata.csv and optional README included and verified.
+PASS: Request lacking local rendering token rejected (HTTP 403).
+The test used Node and @napi-rs/canvas because the execution environment does not contain a working Chromium binary. Interactive browser smoke test and Windows/macOS startup are not independently verified.
