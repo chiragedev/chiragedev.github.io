@@ -1,2 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://chiragedev.github.io/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://chiragedev.github.io/</loc></url>
+  <url><loc>https://chiragedev.github.io/case-studies/risehub.html</loc></url>
+  <url><loc>https://chiragedev.github.io/case-studies/tech-heaven.html</loc></url>
+  <url><loc>https://chiragedev.github.io/case-studies/mini-soc.html</loc></url>
+  <url><loc>https://chiragedev.github.io/case-studies/rachfa.html</loc></url>
+</urlset>

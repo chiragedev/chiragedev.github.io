@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="description" content="A product-focused storefront with a working shopping journey, from categories and comparison to bag, checkout and the simulated order timeline.">
+  <title>Tech Heaven — Case study | Abderrahman Chirage</title>
+  <link rel="stylesheet" href="../fonts.css">
+  <link rel="stylesheet" href="engineering-cases.css">
+</head>
+<body class="tech">
+<a class="skip" href="#case">Skip to case study</a>
+<header class="wrap header">
+  <a class="brand" href="../index.html#project-tech">Abderrahman Chirage</a>
+  <a class="back" href="../index.html#project-tech"><span aria-hidden="true">←</span> Back to selected work</a>
+</header>
+<main id="case" class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <p class="eyebrow">E-commerce / Independent browser edition / Tech Heaven</p>
+    <h1 id="title">From discovery to a complete sample order.</h1>
+    <div class="hero-row"><p class="lede">A product-focused storefront with a working shopping journey, from categories and comparison to bag, checkout and the simulated order timeline.</p><div class="quick"><p>Browser demo · fictional order data</p><a class="button" href="../tech-heaven.html">Explore the storefront <span aria-hidden="true">↗</span></a></div></div>
+  </section>
+  <figure class="visual">
+    <img src="../assets/captures/tech.webp" width="1280" height="800" fetchpriority="high" alt="Actual Tech Heaven browser storefront with dark editorial styling and silver headphones.">
+  </figure>
+  <p class="caption"><b>Actual capture of the working browser edition</b><span>Independent demo · sample data</span></p>
+  <dl class="facts"><div><dt>Surface</dt><dd>Eight store pages</dd></div><div><dt>Catalog</dt><dd>Nine sample products</dd></div><div><dt>Original stack</dt><dd>Laravel · MySQL · Stripe</dd></div></dl>
+  <section class="section" aria-labelledby="problem"><h2 id="problem">The problem.</h2><div class="copy"><p>The original e-commerce project combines a storefront, payment integration and content management. The original client site and data are not authorized for public sharing. This independent version makes the shopping behavior inspectable without exposing a client implementation or handling a real payment.</p></div></section>
+  <section class="section" aria-labelledby="decisions"><div><p class="eyebrow">Design &amp; engineering</p><h2 id="decisions">The decisions that shaped it.</h2></div><ol class="decision-list"><li><span class="number" aria-hidden="true">01</span><div><h3>Make comparison useful</h3><p>Search, category filters, sort, price limits and stock filters support product discovery. Compare two or three products side by side using sample prices and inventory.</p></div></li><li><span class="number" aria-hidden="true">02</span><div><h3>Carry a shopping state across the journey</h3><p>Saved items, bag quantities, sample inventory and the HELLO10 discount persist locally. Orders affect local inventory; cancellation and returns restore sample availability.</p></div></li><li><span class="number" aria-hidden="true">03</span><div><h3>Treat checkout as a simulation</h3><p>The demo only asks for a sample display name and a delivery selection. No card, email or address is needed. Order states, receipts and a stale-tab protection guard make the interactions demonstrable without a backend.</p></div></li></ol></section>
+  <section class="try-section" aria-labelledby="try"><div><p class="eyebrow">Walkthrough</p><h2 id="try">Try it yourself.</h2><p class="copy">The independent storefront is interactive rather than a video preview. No account or real purchase is needed.</p><a class="button" href="../tech-heaven.html">Explore the storefront <span aria-hidden="true">↗</span></a></div><ol class="steps"><li>Open the collection and compare two or three products.</li><li>Save an item, add another to the bag, and try the sample HELLO10 code.</li><li>Use a fictional name to place a sample order. Inspect the local order timeline or download its sample receipt.</li></ol></section>
+  <aside class="scope"><h2>Scope &amp; limitations</h2><p>The original project used Laravel, PHP, Blade, MySQL and Stripe; this static demo uses HTML, CSS, JavaScript and local browser storage. It does not run the original Laravel backend, card processing, shipping or fulfillment. Product photographs are drawn from original project assets and the DummyJSON sample catalog; this demo is not affiliated with the pictured brands.</p><p><a class="inline-link" href="../store/about.html">Read the storefront’s own project notes</a> · <a class="inline-link" href="../store/catalog.html">Open sample catalog</a></p></aside>
+</main>
+<footer class="wrap footer"><span>Case study · Tech Heaven</span><a href="../index.html#project-tech">Return to the project archive <span aria-hidden="true">↗</span></a></footer>
+</body>
+</html>

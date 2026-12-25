@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="description" content="An analyst desk for working through synthetic Windows endpoint alerts, comparing context and recording a defensible triage decision.">
+  <title>Mini SOC — Case study | Abderrahman Chirage</title>
+  <link rel="stylesheet" href="../fonts.css">
+  <link rel="stylesheet" href="engineering-cases.css">
+</head>
+<body class="soc">
+<a class="skip" href="#case">Skip to case study</a>
+<header class="wrap header">
+  <a class="brand" href="../index.html#project-soc">Abderrahman Chirage</a>
+  <a class="back" href="../index.html#project-soc"><span aria-hidden="true">←</span> Back to engineering labs</a>
+</header>
+<main id="case" class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <p class="eyebrow">Detection engineering / Synthetic research lab / Mini SOC</p>
+    <h1 id="title">An alert is the start of an investigation.</h1>
+    <div class="hero-row"><p class="lede">An analyst desk for working through synthetic Windows endpoint alerts, comparing context and recording a defensible triage decision.</p><div class="quick"><p>Local simulation · no live endpoints</p><a class="button" href="../labs/soc.html">Open the analyst console <span aria-hidden="true">↗</span></a></div></div>
+  </section>
+  <figure class="visual">
+    <img src="../assets/captures/soc.webp" width="1280" height="800" fetchpriority="high" alt="Actual Mini SOC analyst console showing an alert queue, evidence panel and synthetic failed-sign-in event.">
+  </figure>
+  <p class="caption"><b>Actual capture of the synthetic analyst console</b><span>Illustrative event records</span></p>
+  <dl class="facts"><div><dt>Environment</dt><dd>Browser simulation</dd></div><div><dt>Original lab</dt><dd>Wazuh · Sysmon · Docker</dd></div><div><dt>Evidence</dt><dd>JSON &amp; case handoff export</dd></div></dl>
+  <section class="section" aria-labelledby="problem"><h2 id="problem">The problem.</h2><div class="copy"><p>A detection rule can raise an alert without proving what happened. The analyst needs the event source, host context, relevant rule or technique mapping and the rationale for the final disposition. This workspace separates those steps so a training event is never confused with a confirmed real incident.</p></div></section>
+  <section class="section" aria-labelledby="decisions"><div><p class="eyebrow">Design &amp; engineering</p><h2 id="decisions">The decisions that shaped it.</h2></div><ol class="decision-list"><li><span class="number" aria-hidden="true">01</span><div><h3>Separate events from alerts</h3><p>The scenario replay includes routine process activity that produces no matching alert, as well as failed sign-ins, startup setting changes and service registration. The queue filters by severity, status, host, and identifiers.</p></div></li><li><span class="number" aria-hidden="true">02</span><div><h3>Keep evidence inspectable</h3><p>Each alert exposes source, rule, endpoint and a technique mapping when available. The synthetic timeline, raw event JSON and related endpoint activity give the reviewer context before a classification.</p></div></li><li><span class="number" aria-hidden="true">03</span><div><h3>Make handoff an explicit action</h3><p>The triage checklist, disposition, analyst note and saved decision history record the reasoning behind a review. Case handoff and full JSON export make sample work inspectable outside the browser.</p></div></li></ol></section>
+  <section class="try-section" aria-labelledby="try"><div><p class="eyebrow">Walkthrough</p><h2 id="try">Try it yourself.</h2><p class="copy">The sample desk is the public practice surface, not a live security platform. No external system or real telemetry is involved.</p><a class="button" href="../labs/soc.html">Open the analyst console <span aria-hidden="true">↗</span></a></div><ol class="steps"><li>Replay an endpoint incident and review the queue on its related sample host.</li><li>Open a finding and inspect the source, rule, timeline, raw record and supporting events.</li><li>Record a disposition and note using the checklist, then download the sample case handoff.</li></ol></section>
+  <aside class="scope"><h2>Scope &amp; limitations</h2><p>The browser demo is a static, synthetic adaptation of the original Mini SOC lab’s Windows telemetry and detection-rule concepts. It neither runs Wazuh nor connects to monitored endpoints. The mappings in this demo are illustrative, not a validation of real detection coverage. No production monitoring or detection-performance metrics are claimed.</p><p><a class="inline-link" href="https://github.com/chiragedev/mini-soc">Original laboratory repository</a></p></aside>
+</main>
+<footer class="wrap footer"><span>Case study · Mini SOC</span><a href="../index.html#project-soc">Return to the project archive <span aria-hidden="true">↗</span></a></footer>
+</body>
+</html>
