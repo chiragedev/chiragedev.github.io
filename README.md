@@ -25,3 +25,7 @@ Public proof packages contain fictional data and original illustrative outputs o
 
 ## Visual review
 The archive intentionally keeps its geographic night-atlas identity. The final UI review removed redundant headings, decorative path numbers, a non-status indicator, repeated card surfaces and gallery scroll fades. Numeric evidence uses aligned digits, and action links retain readable hit targets. All claims and previews remain tied to actual synthetic artifacts or working pages.
+
+## Editorial portfolio edition
+
+The home page presents four featured projects first, with the remaining work grouped into product, engineering, studio and playground collections. Dedicated case pages use documented original captures and explicitly distinguish live work from independent browser demos and synthetic artifacts. All existing project entry points and arcade runtimes remain unchanged. The design pass follows the product-specific craft principles in [Unslop by Damir Sokolovsky](https://github.com/heydamir/unslop/blob/main/skills/unslop/SKILL.md): quieter navigation and UI surfaces, deliberate typography and spacing, and visual richness reserved for genuine project material.

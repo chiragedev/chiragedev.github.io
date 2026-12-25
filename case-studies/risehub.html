@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="description" content="A multilingual storefront for digital planners, learning resources and everyday tools, with a catalog and editorial journal in one place.">
+  <title>RiseHub HQ — Case study | Abderrahman Chirage</title>
+  <link rel="stylesheet" href="../fonts.css">
+  <link rel="stylesheet" href="engineering-cases.css">
+</head>
+<body class="rise">
+<a class="skip" href="#case">Skip to case study</a>
+<header class="wrap header">
+  <a class="brand" href="../index.html#project-rise">Abderrahman Chirage</a>
+  <a class="back" href="../index.html#project-rise"><span aria-hidden="true">←</span> Back to selected work</a>
+</header>
+<main id="case" class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <p class="eyebrow">Live product / Digital commerce / RiseHub HQ</p>
+    <h1 id="title">A digital shop, built to feel personal.</h1>
+    <div class="hero-row"><p class="lede">A multilingual storefront for digital planners, learning resources and everyday tools, with a catalog and editorial journal in one place.</p><div class="quick"><p>Live storefront · public browsing</p><a class="button" href="https://risehubhq.store/">Visit RiseHub HQ <span aria-hidden="true">↗</span></a></div></div>
+  </section>
+  <figure class="visual">
+    <img src="../assets/risehub-home.webp" width="1440" height="900" fetchpriority="high" alt="The live RiseHub HQ homepage, with a Life Planner product image and bilingual-ready navigation.">
+  </figure>
+  <p class="caption"><b>Actual live-site capture, December 2026</b><span>Production storefront</span></p>
+  <dl class="facts"><div><dt>Surface</dt><dd>Live product &amp; journal</dd></div><div><dt>Stack</dt><dd>React, Vite, PocketBase</dd></div><div><dt>Languages</dt><dd>English · French · Arabic</dd></div></dl>
+  <section class="section" aria-labelledby="problem"><h2 id="problem">The problem.</h2><div class="copy"><p>Digital downloads need clear product information, especially when the buyer cannot handle the product before purchasing. The catalog has to make the intended use and delivery format understandable, while the journal gives products useful context. All three supported languages need to remain legible without creating separate stores.</p></div></section>
+  <section class="section" aria-labelledby="decisions"><div><p class="eyebrow">Design &amp; engineering</p><h2 id="decisions">The decisions that shaped it.</h2></div><ol class="decision-list"><li><span class="number" aria-hidden="true">01</span><div><h3>Put the product first</h3><p>A quiet interface gives the product image, description and category structure room. The journal and catalog support rather than compete with each other.</p></div></li><li><span class="number" aria-hidden="true">02</span><div><h3>Localize the entire reading flow</h3><p>Language switching and Arabic right-to-left support address navigation as well as the text itself. React and react-i18next support the multilingual interface.</p></div></li><li><span class="number" aria-hidden="true">03</span><div><h3>Separate public browsing from administration</h3><p>The frontend uses a PocketBase-backed data model. Dedicated administration tools cover products, messages and newsletter subscribers; backend collection access rules and rate-limit configuration are separate from the public interface.</p></div></li></ol></section>
+  <section class="try-section" aria-labelledby="try"><div><p class="eyebrow">Walkthrough</p><h2 id="try">Try it yourself.</h2><p class="copy">The website is live. The public catalog and journal are the best evidence for the interaction and language choices.</p><a class="button" href="https://risehubhq.store/">Visit RiseHub HQ <span aria-hidden="true">↗</span></a></div><ol class="steps"><li>Open the live catalog and explore a product’s details.</li><li>Switch into Arabic, then back to French or English.</li><li>Visit the Journal to see how articles sit alongside the storefront.</li></ol></section>
+  <aside class="scope"><h2>Scope &amp; limitations</h2><p>The capture is from the production homepage in December 2026. No private admin screens, collection contents, or visitor records are published here. This page does not claim conversion metrics, a security certification, or independent verification of the backend’s configuration.</p></aside>
+</main>
+<footer class="wrap footer"><span>Case study · RiseHub HQ</span><a href="../index.html#project-rise">Return to the project archive <span aria-hidden="true">↗</span></a></footer>
+</body>
+</html>

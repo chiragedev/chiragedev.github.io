@@ -1,0 +1,103 @@
+@font-face{font-family:DM Sans;src:url('../assets/fonts/dm-sans-latin.woff2') format('woff2');font-style:normal;font-weight:100 1000;font-display:swap}
+@font-face{font-family:Space Grotesk;src:url('../assets/fonts/space-grotesk-latin.woff2') format('woff2');font-style:normal;font-weight:300 700;font-display:swap}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+.case-page{margin:0;font-family:DM Sans,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.5;background:var(--case-bg,#f4f4f2);color:var(--case-ink,#171717);-webkit-font-smoothing:antialiased}
+.case-page img{max-width:100%;height:auto;display:block}
+.case-page a{color:inherit;text-underline-offset:.22em}
+.case-page a:focus-visible{outline:2px solid currentColor;outline-offset:6px}
+.case-page h1,.case-page h2,.case-page h3,.case-page p,.case-page figure{margin:0}
+.case-page h1,.case-page h2{font-weight:750;letter-spacing:-.065em;line-height:.98}
+.case-nav{display:flex;align-items:center;justify-content:space-between;gap:1.25rem;min-height:64px;max-width:1440px;padding:0 clamp(1.25rem,5vw,5rem);margin:auto;font-size:.85rem}
+.case-nav a{display:inline-flex;align-items:center;gap:.65rem;text-decoration:none;font-weight:650}
+.case-nav a:hover{text-decoration:underline}
+.case-section{width:min(100%,1300px);margin:auto;padding:clamp(5rem,10vw,10rem) clamp(1.25rem,5vw,5rem)}
+.case-section h2{font-size:clamp(2.8rem,6.4vw,6rem)}
+.case-kicker{font-size:.75rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.case-copy{font-size:clamp(1.05rem,1.75vw,1.4rem);line-height:1.55;max-width:39ch}
+.case-caption{font-size:.78rem;line-height:1.5}
+.case-button{display:inline-flex;gap:.75rem;align-items:center;justify-content:center;padding:.85rem 1.25rem;border:1px solid currentColor;border-radius:100px;text-decoration:none;font-weight:700}
+.case-button:hover{text-decoration:underline}
+.case-rachfa{--case-bg:#f2e6cc;--case-ink:#252019;--paprika:#a42b20;--espresso:#241e19;--ochre:#e5a73e}
+.case-rachfa .case-nav-wrap{background:var(--espresso);color:#f7edda}
+.case-rachfa .case-nav>span{color:#d7cbb6;font-size:.74rem;letter-spacing:.1em}
+.rachfa-hero{background:var(--paprika);color:#f5e8ce;overflow:hidden;border-bottom:1px solid var(--espresso)}
+.rachfa-hero-inner{max-width:1440px;margin:auto;min-height:620px;display:grid;grid-template-columns:minmax(275px,.8fr) minmax(0,1.55fr);align-items:center;gap:clamp(1rem,3vw,3.5rem);padding:clamp(3rem,6vw,6rem) clamp(1.25rem,5vw,5rem)}
+.rachfa-wordmark{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3em;font-family:Space Grotesk,DM Sans,sans-serif;font-size:clamp(3.8rem,7.5vw,8.7rem);letter-spacing:-.085em}
+.rachfa-wordmark [lang=ar]{font-family:Arial,'Segoe UI',sans-serif;font-size:.58em;letter-spacing:normal;font-weight:700}
+.rachfa-hero .case-kicker{margin-bottom:1.4rem;color:#fae9cd}
+.rachfa-hero h2{font-size:clamp(2.1rem,4.25vw,4.05rem);letter-spacing:-.05em;margin:2rem 0 .9rem;max-width:13ch}
+.rachfa-hero .case-copy{font-size:clamp(1rem,1.4vw,1.18rem);max-width:30ch;color:#f9ecd5}
+.rachfa-hero .case-button{margin-top:1.5rem}
+.rachfa-hero figure{margin:0}
+.rachfa-hero figure img{width:100%;border-radius:2px;box-shadow:0 24px 64px rgba(44,11,7,.3)}
+.rachfa-hero figcaption{border-top:1px solid #f6dfc654;margin-top:.75rem;padding-top:.75rem;display:flex;justify-content:space-between;gap:.7rem;color:#fae9cd}
+.rachfa-index{border-bottom:1px solid #75614e66;display:grid;grid-template-columns:repeat(3,1fr);width:min(100%,1300px);margin:auto;padding:1.2rem clamp(1.25rem,5vw,5rem);gap:1.8rem}
+.rachfa-index strong{display:block;font-size:1rem;font-weight:750}
+.rachfa-index span{display:block;font-size:.73rem;color:#60513c;margin-bottom:.15rem;text-transform:uppercase;letter-spacing:.1em}
+.rachfa-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(3rem,10vw,9rem);align-items:baseline}
+.rachfa-intro .case-kicker,.rachfa-system .case-kicker{display:block;color:var(--paprika);margin-bottom:1.3rem}
+.rachfa-intro .case-copy+p{margin-top:1.2rem}
+.rachfa-system{background:#eadbc0;border-block:1px solid #75614e45}
+.rachfa-system .case-section{padding-top:clamp(4.5rem,7vw,7.5rem);padding-bottom:clamp(4.5rem,7vw,7.5rem)}
+.rachfa-system-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(3rem,6vw,5rem);align-items:center}
+.rachfa-system-grid .case-copy{margin-top:1.5rem}
+.rachfa-mark{background:#f2e6cc;border:1px solid #75614e30}
+.rachfa-mark img{width:100%;height:auto}
+.rachfa-mark figcaption{padding:1rem 1.4rem;border-top:1px solid #75614e30}
+.rachfa-swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:2.1rem}
+.rachfa-swatch{aspect-ratio:1.32;display:flex;align-items:end;padding:.8rem .65rem;font-size:.8rem;font-weight:700}
+.rachfa-swatch:nth-child(1){background:var(--paprika);color:#fff4de}
+.rachfa-swatch:nth-child(2){background:var(--espresso);color:#fff4de}
+.rachfa-swatch:nth-child(3){background:var(--ochre);color:var(--espresso)}
+.rachfa-bilingual{margin-top:1.7rem;border-top:1px solid #75614e4d;padding-top:1rem;display:flex;align-items:center;justify-content:space-between;font-size:clamp(1.1rem,2.4vw,1.6rem);font-weight:700;gap:1rem}
+.rachfa-bilingual [lang=ar]{font-family:Arial,'Segoe UI',sans-serif}
+.rachfa-applications{background:var(--espresso);color:#f3e6cc}
+.rachfa-applications h2,.rachfa-print h2{max-width:13ch;margin:1rem 0 1.3rem}
+.rachfa-applications .case-copy{color:#d6cab5;margin-bottom:3rem}
+.rachfa-app-grid{display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);gap:clamp(2rem,5.5vw,5rem);align-items:center}
+.rachfa-app-grid img{width:100%;outline:1px solid #f2e6cc22;outline-offset:0}
+.rachfa-app-grid .case-caption{padding-top:1rem;color:#d6cab5}
+.rachfa-app-grid .case-copy{margin-top:1.4rem;margin-bottom:0}
+.rachfa-print .case-copy{margin-bottom:3rem}
+.rachfa-print-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:center;gap:clamp(2rem,6vw,6rem)}
+.rachfa-print-grid img{width:100%}
+.rachfa-print-grid .case-caption{padding-top:1rem}
+.rachfa-print-grid h3{font-size:clamp(2rem,3vw,3.7rem);letter-spacing:-.055em;line-height:1.02}
+.rachfa-print-grid .case-copy{margin:1.5rem 0 0}
+.rachfa-flat{margin-top:clamp(3rem,8vw,6.5rem)}
+.rachfa-flat img{width:100%;outline:1px solid #75614e50}
+.rachfa-flat figcaption{padding-top:1rem}
+.rachfa-constraints{background:#eadbc0;border-top:1px solid #75614e45}
+.rachfa-constraints .case-section{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem)}
+.rachfa-constraints h2{font-size:clamp(2.6rem,5vw,4.7rem);margin-top:1.2rem}
+.rachfa-limit-list{list-style:none;padding:0;margin:0}
+.rachfa-limit-list li{padding:1rem 0;border-bottom:1px solid #75614e45;display:grid;grid-template-columns:1.2rem 1fr;gap:.7rem}
+.rachfa-limit-list li:first-child{border-top:1px solid #75614e45}
+.rachfa-limit-list li span{color:var(--paprika);font-weight:750}
+.rachfa-final{background:var(--paprika);color:#ffeccd;text-align:center}
+.rachfa-final .case-section{max-width:1000px;padding-top:clamp(4.5rem,10vw,9rem);padding-bottom:clamp(4.5rem,10vw,9rem)}
+.rachfa-final h2{margin:1rem 0 2rem}
+.rachfa-final-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem}
+.rachfa-final-actions .case-button:first-child{background:#f7e9cf;border-color:#f7e9cf;color:var(--paprika)}
+.rachfa-footer{background:var(--espresso);color:#e4d4bd;font-size:.78rem;padding:1.25rem clamp(1.25rem,5vw,5rem);display:flex;justify-content:space-between;gap:1rem}
+@media(max-width:850px){
+ .rachfa-hero-inner{grid-template-columns:1fr;min-height:0;padding-top:3.2rem}
+ .rachfa-hero h2{max-width:none;margin-top:1.7rem}
+ .rachfa-hero .case-copy{max-width:42ch}
+ .rachfa-hero figure{margin-top:1.5rem}
+ .rachfa-intro,.rachfa-system-grid,.rachfa-print-grid,.rachfa-constraints .case-section{grid-template-columns:1fr;gap:2.4rem}
+ .rachfa-app-grid{gap:1.5rem}
+ .rachfa-mark{max-width:600px}
+}
+@media(max-width:540px){
+ .case-nav{min-height:58px}.case-rachfa .case-nav>span{display:none}
+ .rachfa-hero-inner{padding-top:2.5rem;padding-bottom:2rem}
+ .rachfa-wordmark{font-size:clamp(3.5rem,13vw,5.8rem)}
+ .rachfa-hero h2{font-size:clamp(2rem,9.1vw,3.2rem)}
+ .rachfa-hero figcaption{font-size:.67rem}
+ .rachfa-index{gap:.9rem}.rachfa-index strong{font-size:.79rem}.rachfa-index span{font-size:.62rem;letter-spacing:.03em}
+ .rachfa-app-grid{grid-template-columns:1fr;gap:2.5rem}.rachfa-app-grid figure:first-child{max-width:430px}
+ .rachfa-footer{flex-direction:column;gap:.45rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
